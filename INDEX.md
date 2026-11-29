@@ -12,7 +12,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 612 筆案例；頁首核對日期最新為 2026-11-28；本頁於 2026-11-28 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 616 筆案例；頁首核對日期最新為 2026-11-29；本頁於 2026-11-29 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -85,7 +85,7 @@
 
 <a id="case-list"></a>
 
-## 案例（612）
+## 案例（616）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -431,7 +431,7 @@
 | UC-348 | 買房物件先由Bot依預算、學區、尖峰通勤過濾，通過才交房仲調揭露文件再估整修費；租屋版由Muse每天搜分類廣告、只在符合時通知 | Grok Bot／Zillow／Slack；Meta Muse／Craigslist、Facebook Marketplace | [作者單則文字自述；無截圖、篩選準確度未核；2026-10-22補HN租屋變體，不加數](cases/348-home-search-screening-realtor-disclosure-handoff.md) | 生活｜買房、篩選、交接、Slack |
 | UC-349 | dots主動提醒詢問信，登錄Notion受理表、查行事曆空檔、存附候選日的回信草稿 | ChatGPT dots／Gmail／Notion／Google行事曆 | [日文作者自述＋流程示意圖；無實際畫面、未重現](cases/349-dots-inquiry-ledger-calendar-reply-draft.md) | 工作｜收件匣、Notion、日曆、草稿 |
 | UC-350 | 主管平日晨報分工：dots讀內部資料存Notion，Grok Bot分角色收公開新聞與作品評價發Slack | ChatGPT dots／Grok Bot／Slack／Notion | [日文作者長文自述，含接收程式停擺、Auto-review卡關等失敗；無截圖](cases/350-manager-weekday-digest-dots-internal-grokbot-public-split.md) | 工作｜每日、晨報、多代理、Slack |
-| UC-351 | Grok Bot只負責調度，重活交給雲端電腦上的OpenCode免費模型，做不好再換Pi Agent＋DeepSeek；外部CLI做完以webhook叫回、主Bot每天稽核新routine；在自家Mac以非互動指令輪用兩個Claude Code帳號與Codex、每小時把用量寫進Bot標籤；Grok Bot只抓X寫JSON、整理寫報告交本機Codex，多個routine錯開共用讀取上限；開源GAP讓Bot寫任務書派給同機Pi、等待或靠webhook叫回後親自驗收，刪除、寄信、付款、push不外派；用Tailscale外掛把Grok Bot單向接到自有VPS上的Hermes代理 | Grok Bot／OpenCode／Pi Agent／DeepSeek／Claude Code／Codex／Tailscale／Hermes | [中文作者四則串自述＋架構示意圖＋另一作者公開腳本（webhook叫醒）＋英文作者外包CLI與每日routine稽核自述＋日文作者本機多帳號分派與用量標籤自述＋簡中作者只抓取寫JSON自述與設定回覆截圖（2026-10-28補）＋簡中作者開源GAP（任務書→阻塞等待＋webhook兜底→親自驗收ack）與用量面板讀數自述（2026-11-12補）＋英文作者Tailscale外掛接自有VPS上Hermes自述（2026-11-27補）；無同工作前後對照、未重現](cases/351-grokbot-dispatch-only-offload-free-model-agents.md) | 開發｜多代理、派工、用量 |
+| UC-351 | Grok Bot只負責調度，重活交給雲端電腦上的OpenCode免費模型，做不好再換Pi Agent＋DeepSeek；外部CLI做完以webhook叫回、主Bot每天稽核新routine；在自家Mac以非互動指令輪用兩個Claude Code帳號與Codex、每小時把用量寫進Bot標籤；Grok Bot只抓X寫JSON、整理寫報告交本機Codex，多個routine錯開共用讀取上限；開源GAP讓Bot寫任務書派給同機Pi、等待或靠webhook叫回後親自驗收，刪除、寄信、付款、push不外派；用Tailscale外掛把Grok Bot單向接到自有VPS上的Hermes代理；本機Hermes唯讀讀原始信件與文件、Grok Bot每天只拿15行摘要規劃 | Grok Bot／OpenCode／Pi Agent／DeepSeek／Claude Code／Codex／Tailscale／Hermes | [中文作者四則串自述＋架構示意圖＋另一作者公開腳本（webhook叫醒）＋英文作者外包CLI與每日routine稽核自述＋日文作者本機多帳號分派與用量標籤自述＋簡中作者只抓取寫JSON自述與設定回覆截圖（2026-10-28補）＋簡中作者開源GAP（任務書→阻塞等待＋webhook兜底→親自驗收ack）與用量面板讀數自述（2026-11-12補）＋英文作者Tailscale外掛接自有VPS上Hermes自述（2026-11-27補）＋英文作者本機Hermes讀原始資料只交每日摘要自述（2026-11-29補）；無同工作前後對照、未重現](cases/351-grokbot-dispatch-only-offload-free-model-agents.md) | 開發｜多代理、派工、用量、隱私、每日 |
 | UC-352 | 每天讓Bot讀flomo筆記，換一種洞察角度推送一則回顧 | Grok Bot／flomo | [中文作者自述＋單日推送截圖；接入方式與模板輪換未見、未重現](cases/352-daily-flomo-memo-insight-push-rotating-template.md) | 學習｜每日、筆記、自我回顧 |
 | UC-353 | 雲端Bot與本機代理只經私有Git任務檔交接，雲端不對本機下命令 | Grok Bot／GitHub Actions／macOS launchd／本機代理 | [中文作者自述＋公開參考實作文件已讀＋同作者寫文→封面→雙平台發布用法自述（2026-10-26補）；公開版端到端未驗證、未重現](cases/353-cloud-local-agent-git-task-relay.md) | 開發｜跨代理、交接、事件觸發、權限邊界 |
 | UC-354 | 每天從X書籤挑一個點子做成互動網頁demo，瀏覽器檢查後上線 | Grok Bot／Cursor雲端代理／Claude Code／Cloudflare | [英文作者多日貼文＋公開作品集；排程與檢查紀錄未見、未重現](cases/354-daily-bookmark-to-live-interactive-demo.md) | 創作｜每日、書籤、互動網頁、部署 |
@@ -567,7 +567,7 @@
 | UC-484 | 一週內從1個Bot長到9個、14篇草稿沒一篇合併：約定「同類請求重複兩三次才提議新Bot」、maker與只審不改的checker、固定步驟改用GitHub Action，最後刪掉全隊只留一個工作台Bot並盤點遺留物 | Grok Bot（多Bot、Marketplace範本）／GitHub PR與Action／Astro／Obsidian | [B英文作者dev.to長文自述＋時間線圖；無設定檔、未重現](cases/484-bot-sprawl-nine-bots-back-to-one-evidence-before-new-bot.md) | 開發｜多代理、規則檔、審查、重構 |
 | UC-485 | 美團沒有個人外送下單API：開源技能讓Bot在雲端瀏覽器讀近期訂單出2–3個選項、勾最大紅包（¥41.6→¥24.6）、補齊「再來一單」漏菜、只用地址簿，說「提交」才送出並停在收銀台由本人手機付款 | Grok Bot（雲端瀏覽器、技能、可選routine）／美團外賣H5／美團官方領券skill | [B簡中作者GitHub倉庫（MIT）實測兩單＋16張打碼截圖；一帳號一天、未重現](cases/485-grok-bot-meituan-takeout-skill-max-coupon-stop-at-cashier.md) | 省錢｜外送、優惠券、技能、核准 |
 | UC-486 | 用官方Gadget SDK Linux版把Ubuntu註冊成Muse裝置，以無sudo專用帳號在本機Blender建機器人並另存舉手版；沒藍牙就經USB/IP＋SSH短暫借用、配對後歸還 | Meta Muse（Gadget SDK）／Ubuntu／Blender／USB/IP | [B日文作者Qiita實測＋配對記錄、算圖與SHA-256核對；官方開源SDK；未重現](cases/486-muse-gadget-sdk-linux-local-blender-robot-model-usbip-bluetooth.md) | 開發｜實體裝置、3D建模、權限隔離、驗收 |
-| UC-487 | Muse雲端VM連不出SSH：官方連接器只收文字，改用限一倉庫的細粒度token存Secure Vault、以Git Data API組commit，每次push本人核准，收進160檔約155MB含圖與影片 | Meta Muse（雲端VM、自訂連接器、Secure Vault）／GitHub Git Data API／Claude Code | [B日文作者Qiita實測，數字對照倉庫歷史；憑證代換機制未外部驗證、未重現](cases/487-muse-vm-artifacts-to-github-via-git-data-api-when-ssh-blocked.md) | 開發｜雲端電腦、GitHub、權限隔離、代理協作 |
+| UC-487 | Muse雲端VM連不出SSH：官方連接器只收文字，改用限一倉庫的細粒度token存Secure Vault、以Git Data API組commit，每次push本人核准，收進160檔約155MB含圖與影片；另一作者讓Muse完全不持GitHub金鑰，每日知識集的變更歷史打包送自有伺服器代寫私有倉庫，先驗錯誤金鑰、舊資料覆蓋、損壞、重送與超大包 | Meta Muse（雲端VM、自訂連接器、Secure Vault）／GitHub Git Data API／Claude Code／自有中繼伺服器 | [B日文作者Qiita實測，數字對照倉庫歷史；憑證代換機制未外部驗證＋11-29併入日文作者X自述（Muse不持金鑰、經自有伺服器中繼寫GitHub、六項上線前驗證）；未重現](cases/487-muse-vm-artifacts-to-github-via-git-data-api-when-ssh-blocked.md) | 開發｜雲端電腦、GitHub、權限隔離、代理協作、備份、每日 |
 | UC-488 | Muse一天四次收技術新聞：跨回去重、查一手來源、沒大事就說沒有，覆寫Google Drive上的JSON，Scriptable做成iPhone主畫面小工具 | Meta Muse／Google Drive／Scriptable | [B日文作者Qiita自述＋委託全文、程式與截圖；連續運作與誤報未公開、未重現](cases/488-muse-four-times-daily-tech-news-json-drive-scriptable-iphone-widget.md) | 學習｜每日、新聞彙整、事實查核、手機小工具 |
 | UC-489 | 雲端VM與家中DMZ裡的VM對12站實測「到達／登入／自動操作」三層，寫成到達性清單並規定代理開工前先查、新限制即補 | Meta Muse（雲端VM）／Proxmox自架VM／IX2215 ACL／Tailscale | [B日文作者兩篇Qiita自述＋實測表與構成圖；單日單次測試、未重現](cases/489-muse-cloud-vm-vs-home-dmz-vm-site-reachability-list.md) | 開發｜雲端電腦、瀏覽器自動化、資安、規則檔 |
 | UC-490 | Grok Bot沒有Apple Health整合：iOS捷徑每晚8點把步數、心率、HRV、睡眠等整理成摘要＋CSV寄到Bot專屬信箱，之後直接問趨勢 | Grok Bot（專屬信箱）／iOS捷徑／Apple郵件 | [B英文作者部落格完整步驟＋公開捷徑連結，iOS 27.2自測；Bot回答未附、未重現](cases/490-grok-bot-nightly-apple-health-ios-shortcut-email-inbox.md) | 生活｜每日、健康、手機捷徑、收件匣 |
@@ -701,6 +701,10 @@
 | UC-725 | Avangrid 風場技師用行動代理縮小故障範圍 | Amazon Bedrock／Avangrid 維運知識庫 | [實作方自報，未獨立重現](cases/725-avangrid-wind-turbine-diagnostics.md) | 工作｜公用事業、風力發電、故障診斷、現場維修 |
 | UC-726 | Welsh Water 試點用 ORAI 彙整供水警報 | Microsoft Foundry／Microsoft Fabric／Microsoft Teams | [參與方試點，合格待定](cases/726-welsh-water-orai-alarm-triage.md) | 工作｜公用事業、水務、告警分流、人工覆核 |
 | UC-727 | 草莓溫室6:30早晨鐘：Grok Bot只收集天氣、陣風與警報並附發布單位與時間，過門檻加警示、缺值寫找不到、沒事也寫「無」；只寫私人Slack，判斷交給Claude Code，溫室設備與金錢不接Bot | Grok Bot／Slack／Claude Code | [日本草莓農部落格自述（剛上線、無成效數字），未重現](cases/727-grok-bot-strawberry-greenhouse-morning-weather-bell-gatherer-decider-split.md) | 工作｜農業、天氣、權限分離、每日 |
+| UC-728 | 小店前台Bot：Google Voice語音留言轉文字寄信，Grok Bot分成急件／今天／稍後，每通擬好回簡訊、三個空檔、報價或請款草稿，本人核准才送；不在電話收卡號、尊重退訂、有暫停開關 | Grok Bot（社群範本）／Google Voice／Gmail／行事曆 | [英文作者自述＋公開範本連結（範本未讀、省190美元未附明細），未重現](cases/728-grok-bot-front-desk-voicemail-triage-google-voice-approve-before-reply.md) | 工作｜客服、電話、語音留言、人工審批、小型商家、每日 |
+| UC-729 | 停產Meta Portal改成Muse客廳螢幕：裝置端「Hey Muse」喚醒、通話不傳鏡頭畫面，代理呼叫螢幕指令推地圖、橫幅、相框與兩鍵核准；共用螢幕只核准小事，金錢、傳訊、刪除回手機 | Meta Muse（Gadget SDK）／Meta Portal 10"／Android | [英文作者文章自述＋Apache-2.0公開倉庫（已讀未安裝），未重現](cases/729-muse-gadget-sdk-meta-portal-home-screen-voice-approve-buttons.md) | 生活｜智慧家庭、語音、裝置、人工審批、開源 |
+| UC-730 | Muse雲端電腦每幾小時被換掉：常駐Hermes（手機Slack對話）或Discord橋接改做「停了會回來」——每5～10分鐘看門狗重裝與心跳確認、每天4點重啟、健康不出聲、同一失敗只報一次 | Meta Muse（雲端電腦、排程）／Hermes Agent／Slack／Discord | [日文作者X自述＋公開倉庫README（已讀未安裝），未重現](cases/730-muse-hosted-agent-bridge-survives-vm-replacement-watchdog-recovery.md) | 開發｜雲端電腦、常駐服務、自動復原、Slack、Discord、每日 |
+| UC-731 | 一頁看完所有Grok Bot：每天7點routine重整私人頁面，列每個Bot職責、routine、健康分數、對話大小、用量歸屬與是否該複製，下方放共用技能庫；每週一機隊檢查只列小修正選單、本人同意才改 | Grok Bot（routine、Page、技能） | [英文作者串文自述（影片未看、健康分數定義未公開），未重現](cases/731-grok-bot-fleet-status-page-skills-library-morning-refresh.md) | 開發｜多代理、儀表板、技能、用量、每日 |
 
 <a id="supplement-list"></a>
 
@@ -1286,3 +1290,7 @@
 ## 2026-11-28 08:28：每日批次（X＋網頁搜尋＋Zenn API＋GitHub＋官方說明頁）
 
 [候選與查閱範圍](sources/research-2026-11-28-0828.md)：新增1（UC727 草莓溫室早晨鐘，Grok Bot只收集、Claude Code決策），合併補充2（UC071 Obsidian官方Connectors；UC678 Zenn不同作者的Muse交辦型）
+
+## 2026-11-29 08:35：每日批次（X＋X文章＋GitHub新倉庫＋Medium／V2EX搜尋）
+
+[候選與查閱範圍](sources/research-2026-11-29-0835.md)：新增4（UC728 Grok Bot小店前台：語音留言分級＋核准後回覆；UC729 Meta Portal改成Muse客廳螢幕；UC730 Muse雲端電腦上常駐服務的看門狗復原；UC731 Grok Bot機隊總表＋共用技能庫），合併補充2（UC487 Muse經自有伺服器中繼寫GitHub、不持金鑰；UC351 本機Hermes讀原始資料只交每日摘要）

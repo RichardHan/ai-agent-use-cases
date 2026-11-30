@@ -6,13 +6,14 @@
 - [工廠營運專題](#factory-operations)
 - [實體零售補貨專題](#store-replenishment-operations)
 - [公用事業營運專題](#utility-operations)
+- [貨運營運專題](#freight-operations)
 - [怎麼讀這頁](#how-to-read)
 - [查看驗證與模板補充](#supplement-list)
 - [查看待查來源](#pending-sources)
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 616 筆案例；頁首核對日期最新為 2026-11-29；本頁於 2026-11-29 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 622 筆案例；頁首核對日期最新為 2026-11-30；本頁於 2026-11-30 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -83,9 +84,24 @@
 
 可從[案例探索的公用事業搜尋](index.html?q=公用事業#explore)繼續篩選。
 
+<a id="freight-operations"></a>
+
+## 貨運營運專題
+
+| 案例 | 現場任務 | 實作門檻 | 成果證據 |
+| --- | --- | --- | --- |
+| [UC-732](cases/732-unotrans-freight-tariff-workbook.md) | Unotrans 用 Claude 更新貨運費率表 | 工具串接 | Tenfold 回報亞洲／中國航線費率更新從 30–45 分鐘降到不到 5 分鐘。首場現場示範包含讀信與產出費率表。 |
+| [UC-733](cases/733-ch-robinson-freight-tender-orders.md) | C.H. Robinson 把貨運委託郵件轉成整車訂單 | 進階開發 | 部署方回報建立一筆約 90 秒，每天處理 5,500 筆整車訂單。 |
+| [UC-734](cases/734-circle-logistics-carrier-booking.md) | Circle Logistics 用語音代理媒合貨車並確認承運 | 進階開發 | 供應商回報，18% 的貨運承運安排全程無人介入。 |
+| [UC-735](cases/735-cma-cgm-cargo-release-inquiries.md) | CMA CGM 用語音代理回覆海運放貨查詢 | 進階開發 | 供應商回報美國有逾 46% 的此類放貨查詢案件由 AI 代理全程處理。 |
+| [UC-736](cases/736-jetson-delivery-sms-work-orders.md) | Jetson 用雙向簡訊確認貨運末段交付細節 | 工具串接 | Jetson 估計以前由電話處理的例行查詢有 70–80% 改由代理處理。供應商另回報更容易在首次交付前取得地址修正。 |
+| [UC-737](cases/737-uber-freight-proof-of-delivery-audit.md) | Uber Freight 用代理驗收簽收憑證並觸發付款資格 | 進階開發 | 部署方回報 DocAI 導入後整體帳單爭議減少 50%。簽收憑證可即時核對付款資格。 |
+
+可從[案例探索的貨運搜尋](index.html?q=貨運#explore)繼續篩選。
+
 <a id="case-list"></a>
 
-## 案例（616）
+## 案例（622）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -705,6 +721,12 @@
 | UC-729 | 停產Meta Portal改成Muse客廳螢幕：裝置端「Hey Muse」喚醒、通話不傳鏡頭畫面，代理呼叫螢幕指令推地圖、橫幅、相框與兩鍵核准；共用螢幕只核准小事，金錢、傳訊、刪除回手機 | Meta Muse（Gadget SDK）／Meta Portal 10"／Android | [英文作者文章自述＋Apache-2.0公開倉庫（已讀未安裝），未重現](cases/729-muse-gadget-sdk-meta-portal-home-screen-voice-approve-buttons.md) | 生活｜智慧家庭、語音、裝置、人工審批、開源 |
 | UC-730 | Muse雲端電腦每幾小時被換掉：常駐Hermes（手機Slack對話）或Discord橋接改做「停了會回來」——每5～10分鐘看門狗重裝與心跳確認、每天4點重啟、健康不出聲、同一失敗只報一次 | Meta Muse（雲端電腦、排程）／Hermes Agent／Slack／Discord | [日文作者X自述＋公開倉庫README（已讀未安裝），未重現](cases/730-muse-hosted-agent-bridge-survives-vm-replacement-watchdog-recovery.md) | 開發｜雲端電腦、常駐服務、自動復原、Slack、Discord、每日 |
 | UC-731 | 一頁看完所有Grok Bot：每天7點routine重整私人頁面，列每個Bot職責、routine、健康分數、對話大小、用量歸屬與是否該複製，下方放共用技能庫；每週一機隊檢查只列小修正選單、本人同意才改 | Grok Bot（routine、Page、技能） | [英文作者串文自述（影片未看、健康分數定義未公開），未重現](cases/731-grok-bot-fleet-status-page-skills-library-morning-refresh.md) | 開發｜多代理、儀表板、技能、用量、每日 |
+| UC-732 | Unotrans 用 Claude 更新貨運費率表 | Claude Desktop、Gmail、Excel | [Tenfold 導入自報，未獨立重現](cases/732-unotrans-freight-tariff-workbook.md) | 工作｜貨運、海運費率、人工覆核 |
+| UC-733 | C.H. Robinson 把貨運委託郵件轉成整車訂單 | C.H. Robinson 自建 AI | [C.H. Robinson 部署方自報，未獨立重現](cases/733-ch-robinson-freight-tender-orders.md) | 工作｜貨運、訂單建檔、郵件附件 |
+| UC-734 | Circle Logistics 用語音代理媒合貨車並確認承運 | HappyRobot、Transport Pro、DAT、Truckstop、Highway | [HappyRobot 供應商自報，未獨立重現](cases/734-circle-logistics-carrier-booking.md) | 工作｜貨運、運力媒合、承運資格 |
+| UC-735 | CMA CGM 用語音代理回覆海運放貨查詢 | HappyRobot、CMA CGM 內部貨運系統 | [HappyRobot 供應商自報，未獨立重現](cases/735-cma-cgm-cargo-release-inquiries.md) | 工作｜貨運、放貨查詢、清關 |
+| UC-736 | Jetson 用雙向簡訊確認貨運末段交付細節 | DispatchTrack DT Agent、SMS | [DispatchTrack 供應商自報，含 Jetson 估算，未獨立重現](cases/736-jetson-delivery-sms-work-orders.md) | 工作｜貨運、末段配送、簡訊交接 |
+| UC-737 | Uber Freight 用代理驗收簽收憑證並觸發付款資格 | Uber Freight DocAI、Gemini、GPT | [Uber Freight 部署方自報，未獨立重現](cases/737-uber-freight-proof-of-delivery-audit.md) | 工作｜貨運、簽收憑證、付款稽核 |
 
 <a id="supplement-list"></a>
 
@@ -1294,3 +1316,7 @@
 ## 2026-11-29 08:35：每日批次（X＋X文章＋GitHub新倉庫＋Medium／V2EX搜尋）
 
 [候選與查閱範圍](sources/research-2026-11-29-0835.md)：新增4（UC728 Grok Bot小店前台：語音留言分級＋核准後回覆；UC729 Meta Portal改成Muse客廳螢幕；UC730 Muse雲端電腦上常駐服務的看門狗復原；UC731 Grok Bot機隊總表＋共用技能庫），合併補充2（UC487 Muse經自有伺服器中繼寫GitHub、不持金鑰；UC351 本機Hermes讀原始資料只交每日摘要）
+
+## 2026-11-30 貨運營運專題
+
+[來源、逐案判定與成長雷達](sources/research-2026-11-30-freight-operations.md)。新增 UC-732–737，六筆合格，均為部署方或供應商報告。

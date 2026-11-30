@@ -1,0 +1,60 @@
+{
+  "audit": "sources/research-2026-11-30-freight-operations.md",
+  "audit_sha256": "be9142d904a89a742d4183871a85737d6443d5263c0488857ead899587aa4ceb",
+  "decisions": [
+    {
+      "id": "UC-732",
+      "decision": "qualified",
+      "sha256": "9d67df249078d6b0fe97c2779a8c149b2d803335791e35dced2635a22d2d37bb",
+      "reason": "Tenfold 回報亞洲／中國航線費率更新從 30–45 分鐘降到不到 5 分鐘。首場現場示範包含讀信與產出費率表。",
+      "source_type": "official",
+      "primary_source": "https://www.usetenfold.ai/case-studies/unotrans",
+      "source_line": 23
+    },
+    {
+      "id": "UC-733",
+      "decision": "qualified",
+      "sha256": "1b9518e39378f68c53e757b9f1d7ee0289103027f775fbf9b41f623d953284be",
+      "reason": "部署方回報建立一筆約 90 秒，每天處理 5,500 筆整車訂單。",
+      "source_type": "official",
+      "primary_source": "https://www.chrobinson.com/en-gb/about-us/newsroom/news/2025/ch-robinson-scales-fleet-of-ai-agents-past-30/",
+      "source_line": 23
+    },
+    {
+      "id": "UC-734",
+      "decision": "qualified",
+      "sha256": "84b49ad534f82bc4259e7d75d3e030b35d02052e12e2f827925ff2026567200b",
+      "reason": "供應商回報，18% 的貨運承運安排全程無人介入。",
+      "source_type": "official",
+      "primary_source": "https://www.happyrobot.ai/blog/circle-logistics-x-happyrobot-case-study",
+      "source_line": 23
+    },
+    {
+      "id": "UC-735",
+      "decision": "qualified",
+      "sha256": "84dcb78a024cc77dd0a3033e2977c180f99cced852102f12de3f5cdf77ce1521",
+      "reason": "供應商回報美國有逾 46% 的此類放貨查詢案件由 AI 代理全程處理。",
+      "source_type": "official",
+      "primary_source": "https://www.happyrobot.ai/fr/customer-story/cma-cgm-and-happyrobot-deploying-ai-agents-across-sales-customer-care-and-finance",
+      "source_line": 23
+    },
+    {
+      "id": "UC-736",
+      "decision": "qualified",
+      "sha256": "426c7ef9f844f2c09c1d65aa322fd19dec24ceacdc8590fb9ad6efc23fd93b3c",
+      "reason": "Jetson 估計以前由電話處理的例行查詢有 70–80% 改由代理處理。供應商另回報更容易在首次交付前取得地址修正。",
+      "source_type": "official",
+      "primary_source": "https://www.dispatchtrack.com/case-studies/jetson-tv-appliance.pdf",
+      "source_line": 23
+    },
+    {
+      "id": "UC-737",
+      "decision": "qualified",
+      "sha256": "a7048c081277d2fb447479590570efa0975afcd1b14c919323bc394086be1db4",
+      "reason": "部署方回報 DocAI 導入後整體帳單爭議減少 50%。簽收憑證可即時核對付款資格。",
+      "source_type": "official",
+      "primary_source": "https://www.uberfreight.com/en-US/blog/from-paper-to-payment-how-ai-is-automating-uber-freights-core-payment",
+      "source_line": 23
+    }
+  ]
+}

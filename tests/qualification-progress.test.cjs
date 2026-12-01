@@ -1,7 +1,7 @@
 'use strict';
 const {hash} = require('node:crypto');
 const {spawnSync} = require('node:child_process');
-const {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
+const {existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
 const {tmpdir} = require('node:os');
 const {join} = require('node:path');
 const assert = require('node:assert/strict');
@@ -11,11 +11,29 @@ const repo = join(__dirname, '..');
 const audit = 'sources/audit.md';
 const source = 'https://example.com/report';
 
-function run(root) {
-  return spawnSync('python3', [join(repo, 'scripts', 'qualification-progress.py'), '--root', root], {
+function run(root, ...args) {
+  return spawnSync('python3', [join(repo, 'scripts', 'qualification-progress.py'), '--root', root, ...args], {
     encoding: 'utf8',
     maxBuffer: 4 * 1024 * 1024,
   });
+}
+
+function git(root, ...args) {
+  const result = spawnSync('git', args, {cwd: root, encoding: 'utf8'});
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.trim();
+}
+
+function pinSnapshot(root, caseFiles, renames = {}) {
+  git(root, 'init', '-q');
+  git(root, 'add', 'cases');
+  git(root, '-c', 'user.name=QA', '-c', 'user.email=qa@example.com', '-c', 'commit.gpgsign=false',
+    'commit', '-qm', 'Snapshot');
+  const settings = join(root, 'docs/qualification/snapshot');
+  mkdirSync(settings);
+  const revision = git(root, 'rev-parse', 'HEAD');
+  writeFileSync(join(settings, 'baseline.json'), JSON.stringify({revision, case_files: caseFiles, renames}));
+  return revision;
 }
 
 function fixture(t) {
@@ -154,4 +172,66 @@ test('audit note links and title IDs must agree with the reviewed case', t => {
   assert.equal(unbound.status, 1);
   assert.match(unbound.stderr, /audit note needs a direct Markdown link/);
   assert.equal(unbound.stdout, '');
+});
+
+test('review queue preserves ledger counts and follows documented renumbering despite reuse of the old ID', t => {
+  const f = fixture(t);
+  f.writeCase(1);
+  f.writeCase(2);
+  f.writeCase(3);
+  f.writeCase(4);
+  f.writeCase(5);
+  const revision = pinSnapshot(f.root, 5, {'cases/003-case.md': 'cases/007-moved.md'});
+  renameSync(join(f.root, 'cases/003-case.md'), join(f.root, 'cases/007-moved.md'));
+  writeFileSync(join(f.root, 'cases/003-different.md'), '# UC-003：Different case\n');
+  writeFileSync(join(f.root, 'cases/007-moved.md'), '# UC-007：Moved case\n');
+  writeFileSync(join(f.root, 'cases/004-case.md'), '# UC-004：Updated since snapshot\n');
+  rmSync(join(f.root, 'cases/005-case.md'));
+  f.batch('recent', [f.writeCase(8), f.writeCase(9, {decision: 'pending'}),
+    f.writeCase(10, {decision: 'excluded', missing: true})]);
+
+  const regular = run(f.root);
+  const compared = run(f.root, '--review-queue');
+  assert.equal(regular.status, 0, regular.stderr);
+  assert.equal(compared.status, 0, compared.stderr);
+  const {review_queue: queue, ...report} = JSON.parse(compared.stdout);
+  assert.deepEqual(report, JSON.parse(regular.stdout));
+  assert.equal(queue.revision, revision);
+  assert.deepEqual(queue.absent_snapshot_paths, ['cases/005-case.md']);
+  assert.deepEqual(queue.counts, {ledger_review: 2, new_path: 1, changed: 2, same_bytes: 2, ledger_decided: 1});
+  assert.deepEqual(queue.cases.map(row => [row.id, row.priority, row.snapshot_path]), [
+    ['UC-009', 'ledger_review', null], ['UC-010', 'ledger_review', null],
+    ['UC-003', 'new_path', null], ['UC-004', 'changed', 'cases/004-case.md'],
+    ['UC-007', 'changed', 'cases/003-case.md'], ['UC-001', 'same_bytes', 'cases/001-case.md'],
+    ['UC-002', 'same_bytes', 'cases/002-case.md'], ['UC-008', 'ledger_decided', null],
+  ]);
+
+  writeFileSync(join(f.root, 'cases/003-case.md'), '# UC-003：Ambiguous former path\n');
+  rmSync(join(f.root, 'cases/003-different.md'));
+  const conflict = run(f.root, '--review-queue');
+  assert.equal(conflict.status, 1);
+  assert.match(conflict.stderr, /former snapshot path still exists/);
+  assert.equal(conflict.stdout, '');
+});
+
+test('review queue handles a 2,000-case tree and refuses an unavailable snapshot', t => {
+  const f = fixture(t);
+  for (let number = 1; number <= 2000; number++) f.writeCase(number);
+  pinSnapshot(f.root, 2000);
+  f.batch('recent', [f.writeCase(2000)]);
+  writeFileSync(join(f.root, 'cases/1999-case.md'), '# UC-1999：Changed\n');
+  const result = run(f.root, '--review-queue');
+  assert.equal(result.status, 0, result.stderr);
+  const queue = JSON.parse(result.stdout).review_queue;
+  assert.deepEqual(queue.counts, {ledger_review: 0, new_path: 0, changed: 1, same_bytes: 1998, ledger_decided: 1});
+  assert.equal(queue.cases[0].id, 'UC-1999');
+  assert.equal(queue.cases.at(-1).id, 'UC-2000');
+
+  writeFileSync(join(f.root, 'docs/qualification/snapshot/baseline.json'),
+    JSON.stringify({revision: 'f'.repeat(40), case_files: 2000, renames: {}}));
+  const unavailable = run(f.root, '--review-queue');
+  assert.equal(unavailable.status, 1);
+  assert.match(unavailable.stderr, /Git cat-file failed/);
+  assert.equal(unavailable.stdout, '');
+  assert.equal(run(f.root).status, 0);
 });

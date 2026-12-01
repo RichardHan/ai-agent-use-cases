@@ -1,0 +1,9 @@
+{
+  "revision": "20376f6dae29d5fda1b9a5c942bd7a77c814b684",
+  "case_files": 420,
+  "renames": {
+    "cases/428-x-own-analytics-dashboard-change-markers-normalized-kpi.md": "cases/459-x-own-analytics-dashboard-change-markers-normalized-kpi.md",
+    "cases/429-homeschool-lesson-units-tracker-facts-to-verify.md": "cases/460-homeschool-lesson-units-tracker-facts-to-verify.md",
+    "cases/430-staging-store-test-checkout-recorded-demo-video.md": "cases/461-staging-store-test-checkout-recorded-demo-video.md"
+  }
+}

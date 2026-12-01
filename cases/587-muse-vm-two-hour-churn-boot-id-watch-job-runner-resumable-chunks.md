@@ -10,6 +10,7 @@
 - 實作門檻：進階開發
 - 工具：Meta Muse（工作用 Linux VM、hook）／bash（flock）／Python、Pillow／FFmpeg；作者另以 Claude Code 做主要開發、以 GitHub 信箱倉庫與 Muse 往來
 - 首次收錄／最近查證：2026-11-20 09:30（台灣時間）
+- 本次增補查證：2026-12-01；只核該節新增來源，未重驗全案。
 - 證據狀態：`author-demo`（作者自述實測＋觀測腳本與 job-runner 節錄、壽命分布圖；完整觀測紀錄未公開）
 - 是否獨立重現：否
 

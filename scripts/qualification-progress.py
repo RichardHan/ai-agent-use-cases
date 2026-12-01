@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 from runpy import run_path
@@ -13,6 +14,16 @@ DECISIONS = {'qualified', 'excluded', 'pending'}
 SOURCE_TYPES = {'official', 'author_report', 'original_research', 'independent_test'}
 SHA256 = re.compile(r'[a-f0-9]{64}')
 AUDIT_CASE_LINK = re.compile(r'\]\(\.\./(cases/[^)#?\s]+\.md)\)')
+SNAPSHOT_PATH = 'docs/qualification/snapshot/baseline.json'
+CASE_FILENAME = re.compile(r'^([0-9]+)-')
+QUEUE_PRIORITIES = ('ledger_review', 'new_path', 'changed', 'same_bytes', 'ledger_decided')
+
+
+def case_id_for(path):
+    number = CASE_FILENAME.match(Path(path).name)
+    if not number:
+        raise ValueError(f'{path}: case filename must begin with a numeric ID')
+    return f'UC-{int(number[1]):03d}'
 
 
 def read_public_file(root, path):
@@ -90,10 +101,7 @@ def scan(root):
     decisions, audits = load_decisions(root)
     cases = {}
     for path in sorted((root / 'cases').rglob('*.md')):
-        number = re.match(r'^([0-9]+)-', path.name)
-        if not number:
-            raise ValueError(f'{path.name}: case filename must begin with a numeric ID')
-        case_id = f'UC-{int(number[1]):03d}'
+        case_id = case_id_for(path.name)
         if case_id in cases:
             raise ValueError(f'duplicate case ID {case_id}: {cases[case_id].name}, {path.name}')
         cases[case_id] = path
@@ -141,13 +149,96 @@ def scan(root):
     }
 
 
+def git_output(root, *arguments):
+    result = subprocess.run(['git', '--no-replace-objects', *arguments], cwd=root, capture_output=True, check=False)
+    if result.returncode:
+        raise ValueError(f'Git {arguments[0]} failed: {result.stderr.decode(errors="replace").strip()}')
+    return result.stdout
+
+
+def snapshot_blobs(root, revision):
+    blobs = {}
+    for item in git_output(root, 'ls-tree', '-rz', revision, '--', 'cases/').split(b'\0'):
+        if not item:
+            continue
+        header, path = item.decode('utf-8').split('\t', 1)
+        mode, kind, oid = header.split()
+        if path.endswith('.md'):
+            if kind != 'blob' or mode not in {'100644', '100755'}:
+                raise ValueError(f'{path}: snapshot case must be a regular Git blob')
+            blobs[path] = oid
+    return blobs
+
+
+def review_queue(root, records):
+    config = json.loads(read_public_file(root, root / SNAPSHOT_PATH))
+    revision = config['revision']
+    renames = config['renames']
+    if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', revision):
+        raise ValueError('review snapshot requires a full Git commit ID')
+    if git_output(root, 'cat-file', '-t', revision).strip() != b'commit':
+        raise ValueError('review snapshot revision must identify a commit')
+    blobs = snapshot_blobs(root, revision)
+    if not blobs or len(blobs) != config['case_files']:
+        raise ValueError('review snapshot case file count does not match its configuration')
+    digest = 'sha1' if len(revision) == 40 else 'sha256'  # Git object identity, separate from ledger SHA-256.
+    if (not isinstance(renames, dict)
+            or any(not isinstance(new, str) for new in renames.values())
+            or len(set(renames.values())) != len(renames)):
+        raise ValueError('review snapshot renames must have unique destination paths')
+    for old, new in renames.items():
+        if (old not in blobs or new in blobs
+                or not re.fullmatch(r'cases/(?:[^/]+/)*[^/]+\.md', new)
+                or any(part in {'.', '..'} for part in Path(new).parts)):
+            raise ValueError(f'invalid review snapshot rename: {old} -> {new}')
+    renamed_from = {new: old for old, new in renames.items()}
+    current = {row['path'] for row in records if row['path']}
+    # Keep simultaneous old and new files visible as a conflict, never silently pair them.
+    if current & renames.keys():
+        raise ValueError('a documented former snapshot path still exists in the current case tree')
+    counts = dict.fromkeys(QUEUE_PRIORITIES, 0)
+    rows = []
+    for row in records:
+        path = row['path']
+        previous = renamed_from.get(path, path)
+        snapshot_path = previous if previous in blobs else None
+        if snapshot_path:
+            content = read_public_file(root, root / path)
+            header = f'blob {len(content)}\0'.encode('ascii')
+            snapshot_state = 'same_bytes' if hashlib.new(digest, header + content).hexdigest() == blobs[previous] else 'changed'
+        else:
+            snapshot_state = 'new_path' if path else None
+        if row['status'] in {'pending', 'stale', 'missing'}:
+            priority = 'ledger_review'
+        elif row['status'] in {'qualified', 'excluded'}:
+            priority = 'ledger_decided'
+        else:
+            priority = snapshot_state
+        counts[priority] += 1
+        rows.append(dict(id=row['id'], path=path, ledger_status=row['status'], priority=priority,
+                         snapshot_path=snapshot_path, snapshot_state=snapshot_state))
+    missing_paths = sorted(path for path in blobs if renames.get(path, path) not in current)
+    return {
+        'revision': revision,
+        'snapshot_case_files': len(blobs),
+        'scope': 'File comparison only. Snapshot membership and identical bytes do not establish qualification. '
+                 'New paths may include undocumented renames. This queue does not fetch or validate sources.',
+        'counts': counts,
+        'absent_snapshot_paths': missing_paths,
+        'cases': sorted(rows, key=lambda row: QUEUE_PRIORITIES.index(row['priority'])),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument('--review-queue', action='store_true', help='compare current case files to the pinned historical snapshot')
     args = parser.parse_args()
     try:
         report = scan(args.root)
-    except (OSError, ValueError) as error:
+        if args.review_queue:
+            report['review_queue'] = review_queue(args.root.resolve(), report['cases'])
+    except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f'Cannot report qualification progress: {error}\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

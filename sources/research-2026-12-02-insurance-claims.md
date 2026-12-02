@@ -59,6 +59,7 @@ Mode A。基準 `33ed63ee` 是乾淨 Orca 隔離工作樹，與安全 fetch 後�
 
 - `node --test tests/*.test.cjs` 通過 956 項。用 `scripts/preview.py` 重建 catalog 和 corpus，`scripts/check_corpus_bundle.py` 確認 632 個來源檔逐位元一致。
 - Chrome 桌面 1440 px 與模擬手機 390 px 實測專題搜尋命中六案、門檻篩選、鍵盤從空結果返回搜尋、UC-738 直鏈重載、來源新分頁及瀏覽器返回保留搜尋。Orca 另核對從案例來源連結開啟 OpenAI 原文。截圖存於工作樹外。
+- Find reader sections QA 兩次在安裝依賴時達到 25 分鐘上限。第二次下載 Ubuntu 依賴耗時 23 分 33 秒，開始下載 CJK 字型後被取消。同輪改用對應版本的 Playwright 容器，沿用 Website QA 的繁中字型來源，保留 Chromium、Firefox、WebKit 和原有測試。[兩次取消的 Actions 紀錄](https://github.com/RichardHan/ai-agent-use-cases/actions/runs/46784640208)
 
 ## 2,000 筆成長雷達
 

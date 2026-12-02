@@ -1,6 +1,6 @@
 {
   "audit": "sources/research-2026-12-02-insurance-claims.md",
-  "audit_sha256": "d03c9da8206e1dc494d59e7986014e35dc5d897adbf999d37ab63552d6ed933e",
+  "audit_sha256": "c145d40ecf193a21f60dbc64437d0a2a4b3fb31c95170aca2df0591d225cbd00",
   "decisions": [
     {
       "id": "UC-738",

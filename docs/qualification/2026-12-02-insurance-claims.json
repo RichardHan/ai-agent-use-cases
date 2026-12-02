@@ -1,0 +1,60 @@
+{
+  "audit": "sources/research-2026-12-02-insurance-claims.md",
+  "audit_sha256": "9b988d60f255e0b542815a4b886aa16a44ae460ef6a2b7bab06f009c2ff77ee5",
+  "decisions": [
+    {
+      "id": "UC-738",
+      "decision": "qualified",
+      "sha256": "b6a5c66f9f111187f791d75ca1302014d7e3c571e96074b3c3fbbb41a82ff6bc",
+      "reason": "OpenAI 回報，在使用助手的客戶中，85–90% 透過助手完成報案。系統從美國八州擴至全國。",
+      "source_type": "official",
+      "primary_source": "https://openai.com/index/travelers/",
+      "source_line": 23
+    },
+    {
+      "id": "UC-739",
+      "decision": "qualified",
+      "sha256": "68aaed0cb38afdf04eb0cdcd91e6131d99a28b96cf4e80d26338254dbfd07e94",
+      "reason": "Bevaya 回報 85% 可無人介入，Guidewire 開案耗時由兩天縮至二十分鐘，每月約有 925 筆案件自動建檔。",
+      "source_type": "official",
+      "primary_source": "https://www.bevaya.ai/blog/how-ascot-claims-transformation-started-with-fnol",
+      "source_line": 23
+    },
+    {
+      "id": "UC-740",
+      "decision": "qualified",
+      "sha256": "2fe7e97ffd7943b8aa55cc1ee9b06a87452cd3e783d6094d66ef5976b334c881",
+      "reason": "Microsoft 回報開始處理真實案件後，作業耗時由十五分鐘縮至約兩分鐘，約 60% 的處理可全自動化。",
+      "source_type": "official",
+      "primary_source": "https://www.microsoft.com/en/customers/story/26862-direct-pojistovna-azure-document-intelligence-in-foundry-tools",
+      "source_line": 23
+    },
+    {
+      "id": "UC-741",
+      "decision": "qualified",
+      "sha256": "a9a8a27d211055d7dfcbac6d5496628da1375460f68e5c64e3fe37faf76bf4e6",
+      "reason": "Allianz 回報，澳洲上線後，500 澳元以下的食物損失報案由數天縮至一天，有時只需幾小時。",
+      "source_type": "official",
+      "primary_source": "https://www.allianz.com/en/mediacenter/news/articles/251103-when-the-storm-clears-so-should-the-claim-queue.html",
+      "source_line": 23
+    },
+    {
+      "id": "UC-742",
+      "decision": "qualified",
+      "sha256": "1328525eca8e9a5adcaa6a9ab1f3d79eddbe509590fe5d873bd1145db6dea282",
+      "reason": "Taktile 回報，在六個月正式環境試點中，理賠直通處理提升 30%。",
+      "source_type": "official",
+      "primary_source": "https://taktile.com/customer-stories/allianz-partners-and-taktile",
+      "source_line": 23
+    },
+    {
+      "id": "UC-743",
+      "decision": "qualified",
+      "sha256": "0e7e5b39b02266de6ddefb85c2470c58d6e5992e08f5041ac57e7efbf8bb3935",
+      "reason": "Microsoft 回報，符合條件的案件約十分鐘即可賠付。",
+      "source_type": "official",
+      "primary_source": "https://www.microsoft.com/en/customers/story/27007-domcura-microsoft-foundry",
+      "source_line": 23
+    }
+  ]
+}

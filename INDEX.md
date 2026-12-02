@@ -7,13 +7,14 @@
 - [實體零售補貨專題](#store-replenishment-operations)
 - [公用事業營運專題](#utility-operations)
 - [貨運營運專題](#freight-operations)
+- [保險理賠營運專題](#insurance-claims-operations)
 - [怎麼讀這頁](#how-to-read)
 - [查看驗證與模板補充](#supplement-list)
 - [查看待查來源](#pending-sources)
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 622 筆案例；頁首核對日期最新為 2026-12-01；本頁於 2026-12-01 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 628 筆案例；頁首核對日期最新為 2026-12-02；本頁於 2026-12-02 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -99,9 +100,24 @@
 
 可從[案例探索的貨運搜尋](index.html?q=貨運#explore)繼續篩選。
 
+<a id="insurance-claims-operations"></a>
+
+## 保險理賠營運專題
+
+| 案例 | 現場任務 | 實作門檻 | 成果證據 |
+| --- | --- | --- | --- |
+| [UC-738](cases/738-travelers-voice-auto-claim-intake.md) | 電話報案與人工轉接 | 進階開發 | 供應商回報使用者報案完成率 85–90%。 |
+| [UC-739](cases/739-ascot-specialty-claims-inbox.md) | 郵件辨識與 Guidewire 建檔 | 進階開發 | 供應商回報開案時間由兩天縮至二十分鐘。 |
+| [UC-740](cases/740-direct-windshield-claim-document-validation.md) | 多格式文件擷取及案件核對 | 進階開發 | 供應商回報真實案件的作業耗時由十五分鐘縮至約兩分鐘。 |
+| [UC-741](cases/741-allianz-nemo-food-spoilage-claims.md) | 氣象查核與人工核付 | 進階開發 | 部署方回報 500 澳元以下案件由數天縮至一天，有時僅數小時。 |
+| [UC-742](cases/742-allianz-partners-health-claim-benefit-mapping.md) | 逐項給付映射與專家例外審查 | 進階開發 | 供應商回報六個月正式環境試點的直通處理提升 30%。 |
+| [UC-743](cases/743-domcura-kim-qualified-claim-payout.md) | 符合條件案件的端到端付款 | 進階開發 | 供應商回報符合條件案件約十分鐘可賠付。 |
+
+可從[案例探索的保險理賠搜尋](index.html?q=保險理賠#explore)繼續篩選。
+
 <a id="case-list"></a>
 
-## 案例（622）
+## 案例（628）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -727,6 +743,12 @@
 | UC-735 | CMA CGM 用語音代理回覆海運放貨查詢 | HappyRobot、CMA CGM 內部貨運系統 | [HappyRobot 供應商自報，未獨立重現](cases/735-cma-cgm-cargo-release-inquiries.md) | 工作｜貨運、放貨查詢、清關 |
 | UC-736 | Jetson 用雙向簡訊確認貨運末段交付細節 | DispatchTrack DT Agent、SMS | [DispatchTrack 供應商自報，含 Jetson 估算，未獨立重現](cases/736-jetson-delivery-sms-work-orders.md) | 工作｜貨運、末段配送、簡訊交接 |
 | UC-737 | Uber Freight 用代理驗收簽收憑證並觸發付款資格 | Uber Freight DocAI、Gemini、GPT | [Uber Freight 部署方自報，未獨立重現](cases/737-uber-freight-proof-of-delivery-audit.md) | 工作｜貨運、簽收憑證、付款稽核 |
+| UC-738 | Travelers 用語音代理提交車損報案 | OpenAI Realtime API、Travelers 理賠系統 | [OpenAI 供應商自報，含 Travelers 具名說明，未獨立重現](cases/738-travelers-voice-auto-claim-intake.md) | 工作｜保險理賠、語音報案、車損、案件建檔 |
+| UC-739 | Ascot 從經紀人郵件辨識新報案並建立理賠案件 | Bevaya FNOL AI Agent、Guidewire | [Bevaya 供應商自報，含 Ascot 具名主管引述，未獨立重現](cases/739-ascot-specialty-claims-inbox.md) | 工作｜保險理賠、專險、郵件分流、案件建檔 |
+| UC-740 | Direct Pojišťovna 用代理核對擋風玻璃理賠文件 | Azure AI Foundry、Azure Document Intelligence | [Microsoft 供應商自報，含 Direct 具名團隊說明，未獨立重現](cases/740-direct-windshield-claim-document-validation.md) | 工作｜保險理賠、車險、文件核對、人工覆核 |
+| UC-741 | Allianz 用 Nemo 整理停電食物損失理賠供人工核付 | Allianz Project Nemo | [Allianz 部署方自報，未獨立重現](cases/741-allianz-nemo-food-spoilage-claims.md) | 工作｜保險理賠、停電、氣象查核、人工核付 |
+| UC-742 | Allianz Partners 用代理把醫療發票項目對到健康險給付 | Taktile Agents、Cases | [Taktile 供應商自報，含 Allianz Partners 具名主管引述，未獨立重現](cases/742-allianz-partners-health-claim-benefit-mapping.md) | 工作｜保險理賠、健康險、給付映射、例外審查 |
+| UC-743 | DOMCURA 用 KIM 處理符合條件的理賠付款 | Microsoft Foundry、Azure Document Intelligence、Azure OpenAI | [Microsoft 供應商自報，含 DOMCURA 具名主管引述，未獨立重現](cases/743-domcura-kim-qualified-claim-payout.md) | 工作｜保險理賠、理賠付款、文件審閱、複雜案件交接 |
 
 <a id="supplement-list"></a>
 
@@ -1320,3 +1342,7 @@
 ## 2026-11-30 貨運營運專題
 
 [來源、逐案判定與成長雷達](sources/research-2026-11-30-freight-operations.md)。新增 UC-732–737，六筆合格，均為部署方或供應商報告。
+
+## 2026-12-02 保險理賠營運專題
+
+[來源、逐案判定與成長雷達](sources/research-2026-12-02-insurance-claims.md)。新增 UC-738–743，六筆合格，均為部署方或供應商報告。

@@ -13,7 +13,12 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
+    # Use the browsers and system dependencies shipped with the pinned Playwright version.
+    container: mcr.microsoft.com/playwright:v1.64.1-noble
     timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,8 +27,10 @@ jobs:
       - name: Install browser QA tools
         run: |
           npm install --prefix "$RUNNER_TEMP/tools" playwright@1.64.1 @axe-core/playwright@4.10.2
-          "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
-          sudo apt-get install -y fonts-noto-cjk
+          mkdir -p /usr/local/share/fonts qa-artifacts
+          curl -fL --max-time 90 --retry 1 https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf -o /usr/local/share/fonts/NotoSansCJKtc-Regular.otf
+          fc-cache -f
+          chown pwuser:pwuser qa-artifacts
       # Unit suite: Website QA only (tests/pr-gate-coverage.test.cjs keeps it single).
       - name: Syntax and static preview
         run: |
@@ -35,7 +42,8 @@ jobs:
         run: |
           python3 -m http.server 8094 --directory "$RUNNER_TEMP/preview" > /tmp/outline-preview.log 2>&1 &
           for engine in chromium firefox webkit; do
-            OUTLINE_ENGINE="$engine" OUTLINE_OUTPUT="qa-artifacts/$engine" node tests/outline-find-browser.cjs
+            OUTLINE_ENGINE="$engine" OUTLINE_OUTPUT="qa-artifacts/$engine" runuser -u pwuser -- node tests/outline-find-browser.cjs
+            printf 'Passed %s reading journeys and IME\n' "$engine"
           done
       - uses: actions/upload-artifact@v4
         if: always()

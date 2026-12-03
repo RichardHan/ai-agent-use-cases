@@ -1,0 +1,60 @@
+{
+  "audit": "sources/research-2026-12-03-public-transit.md",
+  "audit_sha256": "470b0e0552f55e271ed0c868325f75b32f1e90a0cf69b6252b984a1e77512a85",
+  "decisions": [
+    {
+      "id": "UC-744",
+      "decision": "qualified",
+      "sha256": "923041b62ba2070fa997b42155207efcca3ccee75c274990154ee511b3a294b5",
+      "reason": "UP3 回報，報告產製時間從 96 小時降至 4 分鐘，首個代理於三週內上線。",
+      "source_type": "official",
+      "primary_source": "https://up3.co.uk/customer-stories/southeasterns-ai-agent-live-in-3-weeks/",
+      "source_line": 23
+    },
+    {
+      "id": "UC-745",
+      "decision": "qualified",
+      "sha256": "2e1b35932ed98f6701b4d7c8fc15a062d9c7e9915cdd64e6ccb7a3bec6eb5b14",
+      "reason": "Replicant 回報每週自動處理約 12,000 通電話，上線首月內，無須真人處理的自動通話等待時間降至零。",
+      "source_type": "official",
+      "primary_source": "https://www.replicant.com/blog/new-jersey-transit-brings-rapid-service-to-paratransit-riders-with-replicant",
+      "source_line": 23
+    },
+    {
+      "id": "UC-746",
+      "decision": "qualified",
+      "sha256": "05dbcc957fa03c7e255ebfcb5d07c820ed4592d6fad5de88fd952826278360a0",
+      "reason": "台灣高鐵回報，2024 年的物品自助報失與協尋服務量比 2023 年提升 85%。",
+      "source_type": "official",
+      "primary_source": "https://www.thsrc.com.tw/Corp/47d838f6-dc86-4860-94d8-3e2d663ff82c/assets/cf20a7e3-b0a8-4199-ab98-85028ae05113.pdf#page=42",
+      "source_line": 23
+    },
+    {
+      "id": "UC-747",
+      "decision": "qualified",
+      "sha256": "9577c2d0209eae1460d94817182e62e79ae50d0cb49adeb5c5c8f1a953d3585d",
+      "reason": "EMT 技術主管的公開簡報回報，系統讓客服人員的回覆更一致，並改善事件處理時間，簡報未列改善幅度。",
+      "source_type": "official",
+      "primary_source": "https://capitaldigital.madrid.es/html5Upload/server/php/files/ppt/laiacomoelementotransformadordelamovilidadurbanadeldatoalaexperienciaciudadana.pdf#page=6",
+      "source_line": 27
+    },
+    {
+      "id": "UC-748",
+      "decision": "qualified",
+      "sha256": "93fc3af627eac38b543cd6ef81e1a03e7b99eb657b2eaa3927ae933a788e9e7f",
+      "reason": "BytePlus 回報，乘客可在約一分鐘取得有脈絡的回答。上線前人工客服回答路線、時刻及服務更新等問題約需一小時。",
+      "source_type": "official",
+      "primary_source": "https://www.byteplus.com/vi/case-study/transjakarta",
+      "source_line": 23
+    },
+    {
+      "id": "UC-749",
+      "decision": "qualified",
+      "sha256": "247fcbc9979fd423fb2e26978701ad35fb0b2f4fcd7d1ad3600dac49bd6454f9",
+      "reason": "Deutsche Bahn 回報，2022 年在 Stuttgart、Rhein-Main 和 München 的 S-Bahn 使用這項技術，當年避免超過 58,000 分鐘的延誤。",
+      "source_type": "official",
+      "primary_source": "https://www1.deutschebahn.com/resource/blob/10431118/7022b1241d1c0b4322ae6c752157c263/Integrierter-Bericht_Download-data.pdf#page=62",
+      "source_line": 23
+    }
+  ]
+}

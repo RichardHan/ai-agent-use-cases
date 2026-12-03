@@ -8,13 +8,14 @@
 - [公用事業營運專題](#utility-operations)
 - [貨運營運專題](#freight-operations)
 - [保險理賠營運專題](#insurance-claims-operations)
+- [公共交通營運專題](#public-transit-operations)
 - [怎麼讀這頁](#how-to-read)
 - [查看驗證與模板補充](#supplement-list)
 - [查看待查來源](#pending-sources)
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 628 筆案例；頁首核對日期最新為 2026-12-02；本頁於 2026-12-02 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 634 筆案例；頁首核對日期最新為 2026-12-03；本頁於 2026-12-03 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -115,9 +116,24 @@
 
 可從[案例探索的保險理賠搜尋](index.html?q=保險理賠#explore)繼續篩選。
 
+<a id="public-transit-operations"></a>
+
+## 公共交通營運專題
+
+| 案例 | 現場任務 | 實作門檻 | 成果證據 |
+| --- | --- | --- | --- |
+| [UC-744](cases/744-southeastern-incident-report.md) | 重大事件事後報告 | 進階開發 | 供應商回報報告產製時間由 96 小時降至 4 分鐘。 |
+| [UC-745](cases/745-nj-transit-access-link-cancellations.md) | 無障礙接送查詢與取消 | 進階開發 | 供應商回報每週自動處理約 12,000 通電話。 |
+| [UC-746](cases/746-thsrc-lost-property-intake.md) | 遺失物自助報失與取號 | 進階開發 | 部署方回報自助報失與協尋服務量年增 85%。 |
+| [UC-747](cases/747-emt-madrid-ticket-classification.md) | 旅客工單分類及回覆建議 | 進階開發 | EMT 技術主管回報客服回覆變得更一致。 |
+| [UC-748](cases/748-transjakarta-field-report-routing.md) | 公車異常回報分流 | 進階開發 | 供應商回報乘客約一分鐘可取得回答。 |
+| [UC-749](cases/749-deutsche-bahn-live-dispatch.md) | 即時班次衝突提示 | 進階開發 | 部署方回報 2022 年避免逾 58,000 分鐘延誤。 |
+
+可從[案例探索的公共交通搜尋](index.html?q=公共交通#explore)繼續篩選。
+
 <a id="case-list"></a>
 
-## 案例（628）
+## 案例（634）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -749,6 +765,12 @@
 | UC-741 | Allianz 用 Nemo 整理停電食物損失理賠供人工核付 | Allianz Project Nemo | [Allianz 部署方自報，未獨立重現](cases/741-allianz-nemo-food-spoilage-claims.md) | 工作｜保險理賠、停電、氣象查核、人工核付 |
 | UC-742 | Allianz Partners 用代理把醫療發票項目對到健康險給付 | Taktile Agents、Cases | [Taktile 供應商自報，含 Allianz Partners 具名主管引述，未獨立重現](cases/742-allianz-partners-health-claim-benefit-mapping.md) | 工作｜保險理賠、健康險、給付映射、例外審查 |
 | UC-743 | DOMCURA 用 KIM 處理符合條件的理賠付款 | Microsoft Foundry、Azure Document Intelligence、Azure OpenAI | [Microsoft 供應商自報，含 DOMCURA 具名主管引述，未獨立重現](cases/743-domcura-kim-qualified-claim-payout.md) | 工作｜保險理賠、理賠付款、文件審閱、複雜案件交接 |
+| UC-744 | Southeastern 用代理整理鐵路重大事件報告 | ServiceNow CSM、Now Assist | [UP3 導入方自報，未獨立重現](cases/744-southeastern-incident-report.md) | 工作｜公共交通、事件報告、客服紀錄、主管通報 |
+| UC-745 | NJ TRANSIT 用語音代理查詢及取消無障礙接送 | Replicant Thinking Machine、Access Link | [Replicant 供應商自報，未獨立重現](cases/745-nj-transit-access-link-cancellations.md) | 工作｜公共交通、無障礙接送、語音客服、預約取消 |
+| UC-746 | 台灣高鐵用數位客服受理遺失物報失 | 台灣高鐵數位客服 | [台灣高鐵部署方自報，未獨立重現](cases/746-thsrc-lost-property-intake.md) | 工作｜公共交通、台灣高鐵、遺失物、案件建檔 |
+| UC-747 | EMT Madrid 用代理分類旅客工單並建議回覆 | IBM watsonx | [合作方報告與 EMT 部署方自報，未獨立重現](cases/747-emt-madrid-ticket-classification.md) | 工作｜公共交通、旅客工單、案件分類、人工覆核 |
+| UC-748 | TransJakarta 用 TARA 分流公車營運回報 | TARA、BytePlus ModelArk、DeepSeek V3.2 | [BytePlus 供應商自報，未獨立重現](cases/748-transjakarta-field-report-routing.md) | 工作｜公共交通、事件分流、現場交接 |
+| UC-749 | 德國鐵路用 KI-Dispo 模擬班次衝突並提示調度員 | Deutsche Bahn KI-Dispo | [Deutsche Bahn 部署方自報，未獨立重現](cases/749-deutsche-bahn-live-dispatch.md) | 工作｜公共交通、鐵路調度、班次衝突、人工決策 |
 
 <a id="supplement-list"></a>
 
@@ -1346,3 +1368,7 @@
 ## 2026-12-02 保險理賠營運專題
 
 [來源、逐案判定與成長雷達](sources/research-2026-12-02-insurance-claims.md)。新增 UC-738–743，六筆合格，均為部署方或供應商報告。
+
+## 2026-12-03 公共交通營運專題
+
+[來源、逐案判定與成長雷達](sources/research-2026-12-03-public-transit.md)。新增 UC-744–749，六筆合格，均為部署方或導入方報告。

@@ -227,6 +227,11 @@ test('review queue handles a 2,000-case tree and refuses an unavailable snapshot
   assert.equal(queue.cases[0].id, 'UC-1999');
   assert.equal(queue.cases.at(-1).id, 'UC-2000');
 
+  const draft = draftRequest(f, [{id: 'UC-1999', decision: 'pending', reason: 'Review the revised case'}],
+    '[Revised](../cases/1999-case.md)\n');
+  assert.equal(draft.status, 0, draft.stderr);
+  assert.equal(JSON.parse(draft.stdout).decisions[0].decision, 'pending');
+
   writeFileSync(join(f.root, 'docs/qualification/snapshot/baseline.json'),
     JSON.stringify({revision: 'f'.repeat(40), case_files: 2000, renames: {}}));
   const unavailable = run(f.root, '--review-queue');
@@ -234,4 +239,123 @@ test('review queue handles a 2,000-case tree and refuses an unavailable snapshot
   assert.match(unavailable.stderr, /Git cat-file failed/);
   assert.equal(unavailable.stdout, '');
   assert.equal(run(f.root).status, 0);
+});
+
+function draftRequest(f, decisions, note, auditPath = 'sources/draft.md') {
+  if (note !== undefined) writeFileSync(join(f.root, 'sources/draft.md'), note);
+  const snapshot = run(f.root, '--review-snapshot', auditPath,
+    ...decisions.flatMap(({id}) => ['--case', id]));
+  if (snapshot.status !== 0) return snapshot;
+  const request = JSON.parse(snapshot.stdout);
+  request.decisions = request.decisions.map((row, i) => ({...row, ...decisions[i]}));
+  return runDraft(f, request);
+}
+
+function runDraft(f, data) {
+  const request = join(f.root, 'review.json');
+  writeFileSync(request, JSON.stringify(data));
+  return run(f.root, '--draft-batch', request);
+}
+
+test('draft stamps an explicit mixed batch, leaves the ledger untouched, then round-trips', t => {
+  const f = fixture(t);
+  f.writeCase(1);
+  f.writeCase(2);
+  f.writeCase(2000);
+  const decisions = [
+    {id: 'UC-001', decision: 'pending', reason: 'Awaiting a deployment account'},
+    {id: 'UC-002', decision: 'excluded', reason: 'Only a design'},
+    {id: 'UC-2000', decision: 'qualified', reason: 'Reviewed deployment',
+      primary_source: source, source_type: 'official'},
+  ];
+  const note = [1, 2, 2000].map(n =>
+    '[Reviewed](../cases/' + String(n).padStart(3, '0') + '-case.md)\n').join('');
+  const result = draftRequest(f, decisions, note);
+  assert.equal(result.status, 0, result.stderr);
+  const draft = JSON.parse(result.stdout);
+  assert.equal(draft.audit_sha256, hash('sha256', note));
+  assert.deepEqual(draft.decisions.map(({id, decision, source_line}) => [id, decision, source_line]), [
+    ['UC-001', 'pending', undefined], ['UC-002', 'excluded', undefined], ['UC-2000', 'qualified', 3],
+  ]);
+  assert.match(run(f.root).stderr, /no decisions found/);
+  writeFileSync(join(f.root, 'docs/qualification/new.json'), result.stdout);
+  const installed = run(f.root);
+  assert.equal(installed.status, 0, installed.stderr);
+  assert.deepEqual(JSON.parse(installed.stdout).counts,
+    {excluded: 1, missing: 0, pending: 1, qualified: 1, stale: 0, untracked: 0});
+});
+
+test('draft rejects ambiguous or missing primary source positions', t => {
+  const f = fixture(t);
+  f.writeCase(1);
+  const row = {id: 'UC-001', decision: 'qualified', reason: 'Reviewed deployment',
+    primary_source: source, source_type: 'official'};
+  const note = '[Reviewed](../cases/001-case.md)\n';
+  writeFileSync(join(f.root, 'cases/001-case.md'),
+    '# UC-001：Case\n\n[Original](' + source + ')\n[Same](' + source + ')\n');
+  for (const [change, message] of [
+    [{}, /occurs on multiple lines/],
+    [{source_line: true}, /absent at the specified/],
+    [{source_line: 2}, /absent at the specified/],
+    [{primary_source: source + '/missing'}, /absent from the draft case/],
+  ]) {
+    const result = draftRequest(f, [{...row, ...change}], note);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, message);
+    assert.equal(result.stdout, '');
+  }
+  const resolved = draftRequest(f, [{...row, source_line: 4}], note);
+  assert.equal(resolved.status, 0, resolved.stderr);
+  assert.equal(JSON.parse(resolved.stdout).decisions[0].source_line, 4);
+});
+
+test('draft validates existing decisions, source collisions and audit links before returning JSON', t => {
+  const f = fixture(t);
+  f.batch('existing', [f.writeCase(1)]);
+  const alternateURL = source + '?utm_source=social#different-section';
+  f.writeCase(2, {url: alternateURL});
+  const first = {id: 'UC-001', decision: 'pending', reason: 'Awaiting proof'};
+  const second = {id: 'UC-002', decision: 'qualified', reason: 'Reviewed deployment',
+    primary_source: alternateURL, source_type: 'official'};
+  const note = '[One](../cases/001-case.md)\n[Two](../cases/002-case.md)\n';
+  for (const [rows, review, message] of [
+    [[first], note, /duplicate decision for UC-001/],
+    [[second], note, /share a qualified primary source/],
+    [[second], '[Wrong case](../cases/001-case.md)\n', /audit note needs a direct Markdown link/],
+    [[{...second, sha256: 'old'}], note, /case changed since the review snapshot/],
+    [[{...second, decision: 'maybe'}], note, /unsupported draft fields/],
+    [[{id: 'UC-002', decision: 'pending', reason: ''}], note, /valid decision, SHA-256 and reason/],
+  ]) {
+    const result = draftRequest(f, rows, review);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, message);
+    assert.equal(result.stdout, '');
+  }
+  const result = draftRequest(f, [first], undefined, 'sources/../review.json');
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /needs a sources\/ audit note/);
+  assert.equal(result.stdout, '');
+  const stored = run(f.root);
+  assert.equal(stored.status, 0, stored.stderr);
+  assert.equal(JSON.parse(stored.stdout).counts.qualified, 1);
+});
+
+test('draft refuses a saved review request after either reviewed file changes', t => {
+  const f = fixture(t);
+  f.writeCase(1);
+  const note = '[One](../cases/001-case.md)\n';
+  const verdict = {id: 'UC-001', decision: 'pending', reason: 'Evidence reviewed'};
+  assert.equal(draftRequest(f, [verdict], note).status, 0);
+  const request = join(f.root, 'review.json');
+  writeFileSync(join(f.root, 'sources/draft.md'), note + 'New conclusion.\n');
+  const auditChanged = run(f.root, '--draft-batch', request);
+  assert.equal(auditChanged.status, 1);
+  assert.match(auditChanged.stderr, /audit changed since the review snapshot/);
+  assert.equal(auditChanged.stdout, '');
+  writeFileSync(join(f.root, 'sources/draft.md'), note);
+  writeFileSync(join(f.root, 'cases/001-case.md'), '# UC-001：Different case\n');
+  const caseChanged = run(f.root, '--draft-batch', request);
+  assert.equal(caseChanged.status, 1);
+  assert.match(caseChanged.stderr, /case changed since the review snapshot/);
+  assert.equal(caseChanged.stdout, '');
 });

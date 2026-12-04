@@ -32,12 +32,14 @@ def read_public_file(root, path):
     return path.read_bytes()
 
 
-def load_decisions(root):
+def load_decisions(root, draft=None):
     decisions = {}
     audits = {}
-    for batch in sorted((root / 'docs' / 'qualification').glob('*.json')):
-        location = batch.relative_to(root).as_posix()
-        data = json.loads(read_public_file(root, batch))
+    batches = [(batch.relative_to(root).as_posix(), json.loads(read_public_file(root, batch)))
+               for batch in sorted((root / 'docs' / 'qualification').glob('*.json'))]
+    if draft is not None:
+        batches.append(('draft batch', draft))
+    for location, data in batches:
         if not isinstance(data, dict) or not isinstance(data.get('decisions'), list):
             raise ValueError(f'{location}: expected a decisions list')
         audit = data.get('audit')
@@ -96,9 +98,7 @@ def verify_case(case_id, path, markdown, entry):
     return None
 
 
-def scan(root):
-    root = root.resolve()
-    decisions, audits = load_decisions(root)
+def case_paths(root):
     cases = {}
     for path in sorted((root / 'cases').rglob('*.md')):
         case_id = case_id_for(path.name)
@@ -107,7 +107,13 @@ def scan(root):
         cases[case_id] = path
     if not cases:
         raise ValueError('cases/ has no Markdown files')
+    return cases
 
+
+def scan(root, draft=None):
+    root = root.resolve()
+    decisions, audits = load_decisions(root, draft)
+    cases = case_paths(root)
     counts = Counter(dict.fromkeys(sorted(DECISIONS | {'untracked', 'stale', 'missing'}), 0))
     source_ids = {}
     records = []
@@ -147,6 +153,81 @@ def scan(root):
                  'or establish a current corpus-wide qualified total.',
         'cases': records,
     }
+
+
+def audit_hash(root, audit):
+    if not isinstance(audit, str) or not re.fullmatch(r'sources/[\w-]+\.md', audit):
+        raise ValueError('draft needs a sources/ audit note')
+    return hashlib.sha256(read_public_file(root, root / audit)).hexdigest()
+
+
+def decision_snapshot(root, audit, ids):
+    digest = audit_hash(root, audit)
+    cases = case_paths(root)
+    if len(ids) != len(set(ids)):
+        raise ValueError('snapshot case IDs must be unique')
+    decisions = []
+    for case_id in ids:
+        if case_id not in cases:
+            raise ValueError(f'{case_id}: snapshot case file does not exist')
+        content = read_public_file(root, cases[case_id])
+        decisions.append(dict(id=case_id, sha256=hashlib.sha256(content).hexdigest()))
+    return dict(audit=audit, audit_sha256=digest, decisions=decisions)
+
+
+def draft_batch(root, request):
+    """Validate explicit reviewer decisions against a captured review snapshot."""
+    if not isinstance(request, dict) or request.keys() != {'audit', 'audit_sha256', 'decisions'}:
+        raise ValueError('draft request needs audit, audit_sha256 and decisions')
+    audit = request['audit']
+    rows = request['decisions']
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('draft needs a non-empty decisions list')
+    digest = audit_hash(root, audit)
+    if digest != request['audit_sha256']:
+        raise ValueError('audit changed since the review snapshot')
+    cases = case_paths(root)
+    decisions = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get('id'), str):
+            raise ValueError('draft decision needs a case ID')
+        case_id = row['id']
+        state = row.get('decision')
+        allowed = {'id', 'decision', 'reason', 'sha256'}
+        if state == 'qualified':
+            allowed.update({'source_type', 'primary_source', 'source_line'})
+        if row.keys() - allowed:
+            raise ValueError(f'{case_id}: unsupported draft fields')
+        if case_id not in cases:
+            raise ValueError(f'{case_id}: draft case file does not exist')
+        path = cases[case_id]
+        content = read_public_file(root, path)
+        case_digest = hashlib.sha256(content).hexdigest()
+        if case_digest != row.get('sha256'):
+            raise ValueError(f'{case_id}: case changed since the review snapshot')
+        entry = dict(id=case_id, decision=state, sha256=case_digest, reason=row.get('reason'))
+        if state == 'qualified':
+            url = row.get('primary_source')
+            lines = {line for line, raw, _ in SOURCE_SCAN['urls_in_text'](content.decode('utf-8'), path.name)
+                     if raw == url}
+            if 'source_line' in row:
+                line = row['source_line']
+                if type(line) is not int or line not in lines:
+                    raise ValueError(f'{case_id}: primary source is absent at the specified draft source_line')
+            elif len(lines) == 1:
+                line = lines.pop()
+            elif not lines:
+                raise ValueError(f'{case_id}: primary source is absent from the draft case')
+            else:
+                raise ValueError(f'{case_id}: primary source occurs on multiple lines, specify source_line')
+            entry.update(source_type=row.get('source_type'), primary_source=url, source_line=line)
+        decisions.append(entry)
+    draft = dict(audit=audit, audit_sha256=digest, decisions=decisions)
+    report = scan(root, draft)
+    for row in report['cases']:
+        if row.get('batch') == 'draft batch' and row['status'] != row['decision']:
+            raise ValueError(f"{row['id']}: case or audit changed during drafting")
+    return draft
 
 
 def git_output(root, *arguments):
@@ -232,12 +313,27 @@ def review_queue(root, records):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument('--review-queue', action='store_true', help='compare current case files to the pinned historical snapshot')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--review-queue', action='store_true', help='compare current case files to the pinned historical snapshot')
+    mode.add_argument('--draft-batch', type=Path, metavar='REVIEW_JSON',
+                      help='validate and print a ledger batch from explicit reviewer decisions')
+    mode.add_argument('--review-snapshot', metavar='AUDIT',
+                      help='capture the audit note and selected case versions for review')
+    parser.add_argument('--case', action='append', metavar='UC-ID',
+                        help='case to capture in --review-snapshot, repeat for each reviewed case')
     args = parser.parse_args()
+    if bool(args.review_snapshot) != bool(args.case):
+        parser.error('--review-snapshot and at least one --case must be used together')
     try:
-        report = scan(args.root)
-        if args.review_queue:
-            report['review_queue'] = review_queue(args.root.resolve(), report['cases'])
+        root = args.root.resolve()
+        if args.review_snapshot:
+            report = decision_snapshot(root, args.review_snapshot, args.case)
+        elif args.draft_batch:
+            report = draft_batch(root, json.loads(args.draft_batch.read_text(encoding='utf-8')))
+        else:
+            report = scan(root)
+            if args.review_queue:
+                report['review_queue'] = review_queue(root, report['cases'])
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f'Cannot report qualification progress: {error}\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))

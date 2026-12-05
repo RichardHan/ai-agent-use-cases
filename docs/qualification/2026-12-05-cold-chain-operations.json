@@ -14,7 +14,7 @@
     {
       "id": "UC-751",
       "decision": "qualified",
-      "sha256": "40a3bc75f0ea58846baab17dde80ff25fdf95ca77aec8695ddf272b368d10f92",
+      "sha256": "7efd6868ec9f8ba93e39975822c4fc0e57098832666b628cd8882f2f9cae72e9",
       "reason": "供應商回報合作中的狀態查核及已接通電話處理率；指標適用部署範圍未明。",
       "source_type": "official",
       "primary_source": "https://www.happyrobot.ai/customer-story/kuehne-nagel",

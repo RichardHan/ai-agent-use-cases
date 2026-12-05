@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 637 筆案例；頁首核對日期最新為 2026-12-05；本頁於 2026-12-05 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 638 筆案例；頁首核對日期最新為 2026-12-06；本頁於 2026-12-06 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -146,7 +146,7 @@
 
 <a id="case-list"></a>
 
-## 案例（637）
+## 案例（638）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -787,6 +787,7 @@
 | UC-750 | Hernan 用代理串接榴槤冷鏈的收貨與交接 | Claude API、Lark | [Agmo 導入方報告，未獨立重現](cases/750-hernan-durian-cold-chain-handoffs.md) | 工作｜冷鏈、食品、收貨、跨團隊交接 |
 | UC-751 | Kuehne+Nagel 用代理追蹤醫療冷鏈貨運狀態 | HappyRobot 語音與郵件代理 | [HappyRobot 供應商報告，未獨立重現](cases/751-kuehne-nagel-cold-chain-status.md) | 工作｜冷鏈、醫療物流、承運商追蹤、人工交接 |
 | UC-752 | US Cold Storage 用代理安排冷藏貨運預約 | FourKites Alan | [FourKites 供應商報告，未獨立重現](cases/752-us-cold-storage-appointments.md) | 工作｜冷鏈、預約排程、零售交貨 |
+| UC-753 | Hubble 用 Grok Team Bots 跟進 Slack／Asana 裡停滯的開發諮詢 | Grok Team Bots、Slack、Asana | [導入團隊成員自述；約半月 48 次提醒、34 次由代理推進到結案；未獨立重現](cases/753-hubble-grok-team-bots-cre-slack-asana-followup.md) | 工作｜工單、工程支援、跨團隊交接 |
 
 <a id="supplement-list"></a>
 
@@ -1392,3 +1393,7 @@
 ## 2026-12-05 冷鏈營運專題
 
 [來源與逐案判定](sources/research-2026-12-05-cold-chain-operations.md)。新增 UC-750–752，三筆供應商或導入方報告，未獨立重現。
+
+## 2026-12-06 工程諮詢跟進
+
+[來源與逐案判定](sources/research-2026-12-06-hubble-cre-triage.md)。新增 UC-753，導入團隊成員報告，未獨立重現；全庫合格總數未重算。

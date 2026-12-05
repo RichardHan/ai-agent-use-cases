@@ -42,6 +42,7 @@ function fixture(t) {
   for (const folder of ['cases', 'docs/qualification', 'sources']) {
     mkdirSync(join(root, folder), {recursive: true});
   }
+  writeFileSync(join(root, 'sources/qualification-audit-2026-10-16.md'), '# Historical audit\n');
   return {
     root,
     writeCase(number, {url = source, decision = 'qualified', missing = false, titleId} = {}) {
@@ -189,6 +190,8 @@ test('review queue preserves ledger counts and follows documented renumbering de
   rmSync(join(f.root, 'cases/005-case.md'));
   f.batch('recent', [f.writeCase(8), f.writeCase(9, {decision: 'pending'}),
     f.writeCase(10, {decision: 'excluded', missing: true})]);
+  writeFileSync(join(f.root, 'sources/qualification-audit-2026-10-16.md'),
+    '# Historical audit\n- [old](../cases/003-case.md): B\n- [current](../cases/003-different.md): pending\n');
 
   const regular = run(f.root);
   const compared = run(f.root, '--review-queue');
@@ -205,6 +208,11 @@ test('review queue preserves ledger counts and follows documented renumbering de
     ['UC-007', 'changed', 'cases/003-case.md'], ['UC-001', 'same_bytes', 'cases/001-case.md'],
     ['UC-002', 'same_bytes', 'cases/002-case.md'], ['UC-008', 'ledger_decided', null],
   ]);
+  const moved = queue.cases.find(row => row.id === 'UC-007');
+  const reused = queue.cases.find(row => row.id === 'UC-003');
+  assert.deepEqual(moved.historical_references, [{path: 'cases/003-case.md', lines: [2]}]);
+  assert.deepEqual(reused.historical_references, [{path: 'cases/003-different.md', lines: [3]}]);
+  assert.deepEqual(queue.cases.find(row => row.id === 'UC-002').historical_references, []);
 
   writeFileSync(join(f.root, 'cases/003-case.md'), '# UC-003：Ambiguous former path\n');
   rmSync(join(f.root, 'cases/003-different.md'));

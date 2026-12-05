@@ -25,6 +25,16 @@ jq -r '.review_queue.cases[] | select(.priority == "new_path") | [.id, .path] | 
 | 帳本決策有效 | 22 |
 
 622 個案例檔一次掃描實測 0.50 秒。Git 獨立比對有 202 個新增路徑、222 個修改與 3 個改名，相符於佇列的 202 個新路徑（24 個已有決策）、225 個變動檔與 195 個相同檔。找不到對應的快照路徑為 0。下一次可直接取出前兩組共 180 筆優先待辦，省去手動合併 Git 差異、改名紀錄與資格帳本的三份資料。獨立審查抽對快照、三個重新編號與現行同編號新個案，未發現阻擋性問題。
+## 2026-12-05 歷史參考聯查
+
+同一份 `--review-queue` 的每列新增 `historical_references`，列出歷史稽核直接連到現行或已登記快照舊路徑的檔名與行號；`historical_audit` 指明查找的稽核檔。例：
+
+```sh
+jq '.review_queue.cases[] | select(.ledger_status == "untracked" and (.historical_references | length > 0)) | {id, path, snapshot_state, historical_references}' /tmp/aiuc-qualification.json
+```
+
+實庫 634 個案例檔中，395 個未入增量帳本案例有歷史直接連結；完整佇列單次 0.75 秒。此前需分別執行佇列與 `audit-reference-scan.py` 再依路徑合併，現在一次輸出。行號只是查閱線索，可能指向排除、待定或補充說明；未列出者也可能以範圍或其他紀錄稽核。快照內容相同不保證原始來源仍有效，不能自動計入合格數。重用編號時只按檔案路徑與明列改名配對；未登記改名仍需人工追查。
+
 
 ## 2,000 筆成長雷達
 

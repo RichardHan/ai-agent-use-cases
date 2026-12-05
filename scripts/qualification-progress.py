@@ -10,6 +10,8 @@ from pathlib import Path
 from runpy import run_path
 
 SOURCE_SCAN = run_path(str(Path(__file__).with_name('candidate-source-scan.py')))
+HISTORICAL_LINK = run_path(str(Path(__file__).with_name('audit-reference-scan.py')))['LINK']
+HISTORICAL_AUDIT = 'sources/qualification-audit-2026-10-16.md'
 DECISIONS = {'qualified', 'excluded', 'pending'}
 SOURCE_TYPES = {'official', 'author_report', 'original_research', 'independent_test'}
 SHA256 = re.compile(r'[a-f0-9]{64}')
@@ -277,6 +279,10 @@ def review_queue(root, records):
     # Keep simultaneous old and new files visible as a conflict, never silently pair them.
     if current & renames.keys():
         raise ValueError('a documented former snapshot path still exists in the current case tree')
+    references = {}
+    for number, line in enumerate(read_public_file(root, root / HISTORICAL_AUDIT).decode('utf-8').splitlines(), 1):
+        for name in set(HISTORICAL_LINK.findall(line)):
+            references.setdefault('cases/' + name, []).append(number)
     counts = dict.fromkeys(QUEUE_PRIORITIES, 0)
     rows = []
     for row in records:
@@ -296,14 +302,19 @@ def review_queue(root, records):
         else:
             priority = snapshot_state
         counts[priority] += 1
+        paths = {candidate for candidate in (path, snapshot_path) if candidate}
+        links = [{'path': candidate, 'lines': references[candidate]}
+                 for candidate in sorted(paths) if candidate in references]
         rows.append(dict(id=row['id'], path=path, ledger_status=row['status'], priority=priority,
-                         snapshot_path=snapshot_path, snapshot_state=snapshot_state))
+                         snapshot_path=snapshot_path, snapshot_state=snapshot_state, historical_references=links))
     missing_paths = sorted(path for path in blobs if renames.get(path, path) not in current)
     return {
         'revision': revision,
         'snapshot_case_files': len(blobs),
-        'scope': 'File comparison only. Snapshot membership and identical bytes do not establish qualification. '
+        'scope': 'File comparison and historical direct links only. References are not verdicts; missing links '
+                 'do not mean unreviewed. Snapshot membership and identical bytes do not establish qualification. '
                  'New paths may include undocumented renames. This queue does not fetch or validate sources.',
+        'historical_audit': HISTORICAL_AUDIT,
         'counts': counts,
         'absent_snapshot_paths': missing_paths,
         'cases': sorted(rows, key=lambda row: QUEUE_PRIORITIES.index(row['priority'])),

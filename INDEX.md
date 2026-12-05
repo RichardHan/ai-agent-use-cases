@@ -9,13 +9,14 @@
 - [貨運營運專題](#freight-operations)
 - [保險理賠營運專題](#insurance-claims-operations)
 - [公共交通營運專題](#public-transit-operations)
+- [冷鏈營運專題](#cold-chain-operations)
 - [怎麼讀這頁](#how-to-read)
 - [查看驗證與模板補充](#supplement-list)
 - [查看待查來源](#pending-sources)
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 634 筆案例；頁首核對日期最新為 2026-12-03；本頁於 2026-12-03 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 637 筆案例；頁首核對日期最新為 2026-12-05；本頁於 2026-12-05 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -131,9 +132,21 @@
 
 可從[案例探索的公共交通搜尋](index.html?q=公共交通#explore)繼續篩選。
 
+<a id="cold-chain-operations"></a>
+
+## 冷鏈營運專題
+
+| 案例 | 現場任務 | 實作門檻 | 成果證據 |
+| --- | --- | --- | --- |
+| [UC-750](cases/750-hernan-durian-cold-chain-handoffs.md) | 食品收貨建檔與跨團隊交接 | 進階開發 | 導入方回報訂單建檔時間減半；樣本未公布。 |
+| [UC-751](cases/751-kuehne-nagel-cold-chain-status.md) | 醫療貨運狀態追蹤與例外升級 | 進階開發 | 供應商回報已接通電話 78% 全程處理；指標範圍及溫控結果未明。 |
+| [UC-752](cases/752-us-cold-storage-appointments.md) | 零售交貨預約 | 進階開發 | 供應商回報八週試點預約成功率 87%；非溫控指標。 |
+
+可從[案例探索的冷鏈搜尋](index.html?q=冷鏈#explore)繼續篩選。
+
 <a id="case-list"></a>
 
-## 案例（634）
+## 案例（637）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -771,6 +784,9 @@
 | UC-747 | EMT Madrid 用代理分類旅客工單並建議回覆 | IBM watsonx | [合作方報告與 EMT 部署方自報，未獨立重現](cases/747-emt-madrid-ticket-classification.md) | 工作｜公共交通、旅客工單、案件分類、人工覆核 |
 | UC-748 | TransJakarta 用 TARA 分流公車營運回報 | TARA、BytePlus ModelArk、DeepSeek V3.2 | [BytePlus 供應商自報，未獨立重現](cases/748-transjakarta-field-report-routing.md) | 工作｜公共交通、事件分流、現場交接 |
 | UC-749 | 德國鐵路用 KI-Dispo 模擬班次衝突並提示調度員 | Deutsche Bahn KI-Dispo | [Deutsche Bahn 部署方自報，未獨立重現](cases/749-deutsche-bahn-live-dispatch.md) | 工作｜公共交通、鐵路調度、班次衝突、人工決策 |
+| UC-750 | Hernan 用代理串接榴槤冷鏈的收貨與交接 | Claude API、Lark | [Agmo 導入方報告，未獨立重現](cases/750-hernan-durian-cold-chain-handoffs.md) | 工作｜冷鏈、食品、收貨、跨團隊交接 |
+| UC-751 | Kuehne+Nagel 用代理追蹤醫療冷鏈貨運狀態 | HappyRobot 語音與郵件代理 | [HappyRobot 供應商報告，未獨立重現](cases/751-kuehne-nagel-cold-chain-status.md) | 工作｜冷鏈、醫療物流、承運商追蹤、人工交接 |
+| UC-752 | US Cold Storage 用代理安排冷藏貨運預約 | FourKites Alan | [FourKites 供應商報告，未獨立重現](cases/752-us-cold-storage-appointments.md) | 工作｜冷鏈、預約排程、零售交貨 |
 
 <a id="supplement-list"></a>
 
@@ -1372,3 +1388,7 @@
 ## 2026-12-03 公共交通營運專題
 
 [來源、逐案判定與成長雷達](sources/research-2026-12-03-public-transit.md)。新增 UC-744–749，六筆合格，均為部署方或導入方報告。
+
+## 2026-12-05 冷鏈營運專題
+
+[來源與逐案判定](sources/research-2026-12-05-cold-chain-operations.md)。新增 UC-750–752，三筆供應商或導入方報告，未獨立重現。

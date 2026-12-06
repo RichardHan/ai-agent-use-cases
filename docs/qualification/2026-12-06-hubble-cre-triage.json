@@ -1,6 +1,6 @@
 {
   "audit": "sources/research-2026-12-06-hubble-cre-triage.md",
-  "audit_sha256": "9b6749add5a69eb7ee9845492dbbee70beec9aeede5a5283c28c08bbfe5ebae7",
+  "audit_sha256": "f50db85b3645818086feffe775be0e8acb850e8d1f02d189c747ae839d9dbf86",
   "decisions": [
     {
       "id": "UC-753",

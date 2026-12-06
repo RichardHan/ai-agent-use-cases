@@ -2,7 +2,7 @@
 
 以主線 `4f140389` 為基準，讀案例索引及 UC-398、UC-322、UC-522、UC-706 全文。對照原始公開來源、既有工作流和結果證據，不更新全庫合格總數。
 
-## UC-753｜合格，導入團隊成員自報
+## [UC-753](../cases/753-hubble-grok-team-bots-cre-slack-asana-followup.md)｜合格，導入團隊成員自報
 
 - 來源：[Hubble CRE 成員的 Zenn 文章](https://zenn.dev/hubble/articles/3bafb7a99f0d4f)，2026-12-05，日文，全文可讀。
 - 流程：以 Slack 保留原諮詢串，Asana 追蹤狀態，讓 Grok Team Bots 巡檢等候回覆／需升級的案件並跟進。

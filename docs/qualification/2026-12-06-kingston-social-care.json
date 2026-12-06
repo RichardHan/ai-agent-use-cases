@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-06-kingston-social-care.md",
+  "audit_sha256": "d636e5bd9b24646b35ef72d6ffd854a1fa4f722a4db6507dda4403195c5e2d92",
+  "decisions": [
+    {
+      "id": "UC-754",
+      "decision": "qualified",
+      "sha256": "44c0da8dc1f3f5c97f98096d15c98993752fbe220a85de286602eb85af1146f7",
+      "reason": "Kingston Council 第一手公布：行政工時下降 63%，另有獨立隱私文件說明由人修訂再寫入；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://www.kingston.gov.uk/news/2024/kingston-council-launches-ai-tool-free-time-frontline-social-workers",
+      "source_line": 21
+    }
+  ]
+}

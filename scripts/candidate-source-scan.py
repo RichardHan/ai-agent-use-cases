@@ -3,6 +3,7 @@
 
 This is an offline triage aid, not a duplicate or evidence verdict.
 Candidate filenames beginning with a numeric case ID are also compared.
+Repeated URLs within a single batch file are reported with their line numbers.
 """
 import argparse
 import json
@@ -78,7 +79,7 @@ def scan(root, candidates):
     groups = [{'occurrences': [{'path': entry['candidate'], 'line': entry['line'], 'url': entry['url']}
                                for entry in entries]}
               for entries in candidate_index.values()
-              if len({entry['candidate'] for entry in entries}) > 1]
+              if len({(entry['candidate'], entry['line']) for entry in entries}) > 1]
     return {'corpus_files_scanned': len(files), 'candidate_url_occurrences': len(results),
             'matched_occurrences': sum(bool(r['matches']) for r in results),
             'candidate_url_groups': groups,

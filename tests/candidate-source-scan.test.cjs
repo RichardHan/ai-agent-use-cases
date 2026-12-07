@@ -60,6 +60,41 @@ test('compares candidate batches and case IDs without treating a repeated file a
   ] }]);
 });
 
+test('a single intake file exposes repeated sources with actionable line numbers', (t) => {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'candidate-one-batch-')));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'cases'));
+  fs.mkdirSync(path.join(root, 'evidence'));
+  fs.writeFileSync(path.join(root, 'cases', '001-existing.md'), 'https://example.org/shared\n');
+  const batch = path.join(root, 'batch.md');
+  fs.writeFileSync(batch, 'https://example.org/shared?utm_source=one\nhttps://example.org/shared\nhttps://example.org/unique\n');
+  const run = spawnSync('python3', [script, '--root', root, batch], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  const report = JSON.parse(run.stdout);
+  assert.deepEqual(report.candidate_url_groups, [{ occurrences: [
+    { path: batch, line: 1, url: 'https://example.org/shared?utm_source=one' },
+    { path: batch, line: 2, url: 'https://example.org/shared' },
+  ] }]);
+  assert.equal(report.results[0].matches[0].path, 'cases/001-existing.md');
+  assert.deepEqual(report.results[2].matches, []);
+});
+
+test('large intake identifies repeated source without losing distinct candidates', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'candidate-large-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'cases'));
+  fs.mkdirSync(path.join(root, 'evidence'));
+  const batch = path.join(root, 'batch.md');
+  const urls = Array.from({ length: 2000 }, (_, i) => `https://example.org/${i}`);
+  urls[1999] = urls[0];
+  fs.writeFileSync(batch, urls.join('\n'));
+  const run = spawnSync('python3', [script, '--root', root, batch], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+  assert.equal(run.status, 0, run.stderr);
+  const report = JSON.parse(run.stdout);
+  assert.equal(report.candidate_url_occurrences, 2000);
+  assert.deepEqual(report.candidate_url_groups.map((group) => group.occurrences.map((item) => item.line)), [[1, 2000]]);
+});
+
 test('balanced parentheses retain full paths and distinguish different resources', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'candidate-parens-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));

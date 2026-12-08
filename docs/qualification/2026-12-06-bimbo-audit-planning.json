@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-06-bimbo-audit-planning.md",
+  "audit_sha256": "0cdf9abc24d39846b94f6f1acc3c493f61b56685b0a532e4fdd49363a024084d",
+  "decisions": [
+    {
+      "id": "UC-755",
+      "decision": "qualified",
+      "sha256": "2d293418c7a67112cafba6a61113e2105e9121428dfa22feed8e3ca048c1af54",
+      "reason": "部署方具名主管說明內控矩陣與規範取用分工，規劃時間縮短20%；本庫未重現。",
+      "source_type": "author_report",
+      "primary_source": "https://www.microsoft.com/en/customers/story/26762-grupo-bimbo-microsoft-365-copilot",
+      "source_line": 21
+    }
+  ]
+}

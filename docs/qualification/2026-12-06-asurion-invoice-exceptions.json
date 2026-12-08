@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-06-asurion-invoice-exceptions.md",
+  "audit_sha256": "dc97413b35156b80a0c55e8e9ac1c99506780eea50342ccfb33237a6e4d9630a",
+  "decisions": [
+    {
+      "id": "UC-756",
+      "decision": "qualified",
+      "sha256": "70fdb583951107ebf40df3537969f531b781ef181c073b9ea76c4b21b2180d42",
+      "reason": "部署方具名主管說明發票錯誤路由、料號修正及重跑驗證；公布已部署範圍的無人工處理率，但起始與後續樣本不同。",
+      "source_type": "author_report",
+      "primary_source": "https://www.microsoft.com/en/customers/story/27456-asurion-insurance-services-microsoft-copilot-studio",
+      "source_line": 21
+    }
+  ]
+}

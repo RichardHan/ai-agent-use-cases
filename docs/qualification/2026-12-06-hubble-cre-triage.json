@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-06-hubble-cre-triage.md",
+  "audit_sha256": "f50db85b3645818086feffe775be0e8acb850e8d1f02d189c747ae839d9dbf86",
+  "decisions": [
+    {
+      "id": "UC-753",
+      "decision": "qualified",
+      "sha256": "f8403ceecb0a030842551f50c287a404fb02aee8e3bc78cdc1468d1298d9abcc",
+      "reason": "具名導入方團隊成員回報約半個月 48 次進度提醒，其中 34 次由代理推進到結案；非獨立稽核。",
+      "source_type": "author_report",
+      "primary_source": "https://zenn.dev/hubble/articles/3bafb7a99f0d4f",
+      "source_line": 21
+    }
+  ]
+}

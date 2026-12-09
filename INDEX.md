@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 637 筆案例；頁首核對日期最新為 2026-12-05；本頁於 2026-12-05 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 638 筆案例；頁首核對日期最新為 2026-12-09；本頁於 2026-12-09 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -146,7 +146,7 @@
 
 <a id="case-list"></a>
 
-## 案例（637）
+## 案例（638）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -787,6 +787,7 @@
 | UC-750 | Hernan 用代理串接榴槤冷鏈的收貨與交接 | Claude API、Lark | [Agmo 導入方報告，未獨立重現](cases/750-hernan-durian-cold-chain-handoffs.md) | 工作｜冷鏈、食品、收貨、跨團隊交接 |
 | UC-751 | Kuehne+Nagel 用代理追蹤醫療冷鏈貨運狀態 | HappyRobot 語音與郵件代理 | [HappyRobot 供應商報告，未獨立重現](cases/751-kuehne-nagel-cold-chain-status.md) | 工作｜冷鏈、醫療物流、承運商追蹤、人工交接 |
 | UC-752 | US Cold Storage 用代理安排冷藏貨運預約 | FourKites Alan | [FourKites 供應商報告，未獨立重現](cases/752-us-cold-storage-appointments.md) | 工作｜冷鏈、預約排程、零售交貨 |
+| UC-757 | 講座錄音轉多版本資料包並人工核准交付 | Meta Muse／Google Drive | [作者報告 10 場、83 份 PDF；未獨立重現](cases/757-muse-lecture-recording-publishing-pipeline.md) | 學習｜教學、音訊轉寫、批次文件、人工審批 |
 
 <a id="supplement-list"></a>
 

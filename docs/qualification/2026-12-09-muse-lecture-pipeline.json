@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-09-muse-lecture-pipeline.md",
+  "audit_sha256": "9967855db5f61a27febe4f998ab04530c38b1b52be072e8aae72bc02c738e810",
+  "decisions": [
+    {
+      "id": "UC-757",
+      "decision": "qualified",
+      "sha256": "d18ae44d8251367b283dd37296e059f0d33ee531f2e32c873445b1b611ed1c36",
+      "reason": "具名作者描述講座錄音經校對、多版出稿、人工核准到交付，並公布實際批次與產物數；未重現，兩個網址同作者。",
+      "source_type": "author_report",
+      "primary_source": "https://shipwithmuse.live/builds/one-person-one-ai-agent-a-whole-production-stack",
+      "source_line": 21
+    }
+  ]
+}

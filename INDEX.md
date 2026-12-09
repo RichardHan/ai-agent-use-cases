@@ -434,7 +434,7 @@
 | UC-290 | 選舉期間每天中午、晚上兩份附來源的民調與局勢簡報 | Grok Bot（排程） | [作者使用自述＋公開完整提示詞；無報告輸出，保守計數暫待定](cases/290-election-twice-daily-sourced-brief.md) | 學習｜每日、查證、選舉、新聞 |
 | UC-291 | 暫定時間排進日曆的球賽，當天核對正式開球並問要不要改 | Grok Bot | [作者串文自述＋捷克文訊息截圖；日曆修正未見](cases/291-provisional-match-time-calendar-correction.md) | 生活｜日曆、運動、提醒、核准 |
 | UC-292 | 新模型 API 試用：代開帳號、本人輸卡儲值、建金鑰並做手機測試台 | Grok Bot／DeepSeek 平台 | [作者自述＋流程與測試台截圖；扣款與金鑰保存未核、兩則金額不一](cases/292-new-model-api-signup-topup-console.md) | 開發｜API、付款前確認、帳號、驗收 |
-| UC-293 | 一個 AI 起草研究報告、另一個逐點查核，Notion 稽核紀錄為準；變體：每天讓Grok Bot查核ChatGPT每日簡報，分開數字、觀點標示與配圖時效 | Grok Bot／Kimi／Notion；ChatGPT＋Grok Bot | [作者長文自述；報告與稽核紀錄未公開＋英文作者單日查核串文自述](cases/293-draft-ai-audit-ai-notion-audit-record.md) | 學習｜查證、多代理、Notion、驗收 |
+| UC-293 | 一個 AI 起草研究報告、另一個逐點查核，Notion 稽核紀錄為準；變體：每天讓Grok Bot查核ChatGPT每日簡報，分開數字、觀點標示與配圖時效；Muse 每夜追加文章統計、ChatGPT 助手另作稽核 | Grok Bot／Kimi／Notion；ChatGPT＋Grok Bot | [作者長文自述；報告與稽核紀錄未公開＋英文作者單日查核串文自述](cases/293-draft-ai-audit-ai-notion-audit-record.md) | 學習｜查證、多代理、Notion、驗收 |
 | UC-294 | 絕版收藏品每小時巡多家二手店與拍賣，上架即通知、本人下單 | Grok Bot／駿河屋等公開頁面 | [日文作者自述＋監看回報與訂購截圖；設定未公開](cases/294-rare-collectible-multi-shop-hourly-watch.md) | 生活｜二手、監看、收藏、排程 |
 | UC-295 | 家庭共用日曆活動前 30 分鐘投放到廚房智慧螢幕並念出 | Grok Bot／Google Calendar／Nest Hub | [作者LinkedIn步驟自述＋影片（未看）；程式未核](cases/295-family-calendar-kitchen-display-voice-reminder.md) | 生活｜家庭、提醒、日曆、智慧螢幕 |
 | UC-296 | 跨廠牌設備顯示互通 | Grok Bot／ESP32 | [作者完成自述；無原碼與安全驗證](cases/296-cross-vendor-device-display-bridge.md) | 開發｜互通、硬體、顯示、驗收 |

@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 638 筆案例；頁首核對日期最新為 2026-12-10；本頁於 2026-12-10 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 641 筆案例；頁首核對日期最新為 2026-12-10；本頁於 2026-12-10 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -48,6 +48,9 @@
 | 案例 | 現場任務 | 實作門檻 | 成果證據 |
 | --- | --- | --- | --- |
 | [UC-700](cases/700-daikin-hitachi-equipment-knowledge-graph.md) | 大金堺工廠用設備圖譜推查故障 | 進階開發 | 聯合實證；25 個情境；未重現 |
+| [UC-758](cases/758-pella-maintenance-doctor.md) | Pella 多廠監測診斷與推薦零件 | 進階開發 | 企業自報可用時間改善，未公布幅度；未重現 |
+| [UC-759](cases/759-bosch-jaipur-pump-rework.md) | Bosch Jaipur 泵組返修建議 | 進階開發 | 導入方自報首次修復改善，年節省為估計；未重現 |
+| [UC-760](cases/760-kodiak-field-material-replenishment.md) | Kodiak 現場材料查找與領訂 | 進階開發 | 供應商早期估計查找時間；未重現 |
 | [UC-701](cases/701-thai-aircon-line-n8n-maintenance.md) | 泰國空調工廠用 LINE 查單機維修紀錄 | 工具串接 | 原始研究；單廠前後比較；未重現 |
 | [UC-702](cases/702-hitachi-omika-rail-quality-assurance.md) | 日立大甕用歷史故障案例整理鐵道設備客訴初報 | 工具串接 | 原廠實證；限鐵道品保；未重現 |
 | [UC-703](cases/703-mitsubishi-electric-geniac-maintenance.md) | 三菱電機用設備數據和保全文件分流停機分析 | 進階開發 | 參與團隊實證；件數未公布；未重現 |
@@ -788,6 +791,9 @@
 | UC-751 | Kuehne+Nagel 用代理追蹤醫療冷鏈貨運狀態 | HappyRobot 語音與郵件代理 | [HappyRobot 供應商報告，未獨立重現](cases/751-kuehne-nagel-cold-chain-status.md) | 工作｜冷鏈、醫療物流、承運商追蹤、人工交接 |
 | UC-752 | US Cold Storage 用代理安排冷藏貨運預約 | FourKites Alan | [FourKites 供應商報告，未獨立重現](cases/752-us-cold-storage-appointments.md) | 工作｜冷鏈、預約排程、零售交貨 |
 | UC-757 | 講座錄音轉多版本資料包並人工核准交付 | Meta Muse／Google Drive | [作者報告 10 場、83 份 PDF；未獨立重現](cases/757-muse-lecture-recording-publishing-pipeline.md) | 學習｜教學、音訊轉寫、批次文件、人工審批 |
+| UC-758 | Pella 跨工廠用 Maintenance Doctor 輔助設備維修 | AI Maintenance Doctor | [企業自報多廠部署與可用時間改善；未重現](cases/758-pella-maintenance-doctor.md) | 工作｜設備維修、製造、故障診斷 |
+| UC-759 | Bosch Jaipur 以代理建議泵組返修 | Bosch 代理協調系統 | [導入方自報首次修復改善，年節省為估計；未重現](cases/759-bosch-jaipur-pump-rework.md) | 工作｜設備維修、製造、多代理、返修 |
+| UC-760 | Kodiak 現場技師用代理查找與領訂零件 | IFS Loops／IFS Cloud | [供應商報告與早期估計；未重現](cases/760-kodiak-field-material-replenishment.md) | 工作｜設備維修、庫存管理、現場服務 |
 
 <a id="supplement-list"></a>
 
@@ -1393,3 +1399,7 @@
 ## 2026-12-05 冷鏈營運專題
 
 [來源與逐案判定](sources/research-2026-12-05-cold-chain-operations.md)。新增 UC-750–752，三筆供應商或導入方報告，未獨立重現。
+
+## 2026-12-10 設備維修與物料
+
+[來源與逐案判定](sources/research-2026-12-10-maintenance-operations.md)。新增 UC-758–760，均為企業或供應商自報，未獨立重現。

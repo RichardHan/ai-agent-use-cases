@@ -1,0 +1,33 @@
+{
+  "audit": "sources/research-2026-12-10-maintenance-operations.md",
+  "audit_sha256": "10002fa9ad38888d5ca83fc4eff60edf24c86c8900a5e445ca6b4fcd5769200c",
+  "decisions": [
+    {
+      "id": "UC-758",
+      "decision": "qualified",
+      "sha256": "0e15c72fd2a4d098be6a9f49f09ad487fe8f437b2d3faabab4b30638932abcfd",
+      "reason": "Pella 自報多廠部署及可用時間改善，未披露幅度與評估方法。",
+      "source_type": "official",
+      "primary_source": "https://pressroom.pella.com/pella-corporation-recognized-for-ai-breakthrough-of-the-year/",
+      "source_line": 21
+    },
+    {
+      "id": "UC-759",
+      "decision": "qualified",
+      "sha256": "6344f842ed46b461bc079a4236094f409c69ba019b56f95b1f5be2a04410d1b2",
+      "reason": "Bosch 自報 Jaipur 部署及首次修復改善；年度節省僅為估計。",
+      "source_type": "official",
+      "primary_source": "https://www.bosch-softwaretechnologies.com/media/documents/downloads/2025/agentic_ai_the_time_is_now.pdf",
+      "source_line": 21
+    },
+    {
+      "id": "UC-760",
+      "decision": "qualified",
+      "sha256": "41dc2237bef6cf7868dd6ba18806365abe67a3e58c213a406e916b56b531823e",
+      "reason": "IFS 報告 Kodiak 生產部署與搜尋時間早期估計，未披露取樣。",
+      "source_type": "official",
+      "primary_source": "https://www.ifs.com/en/insights/customer-stories/kodiak",
+      "source_line": 21
+    }
+  ]
+}

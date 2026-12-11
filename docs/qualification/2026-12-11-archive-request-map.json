@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-11-archive-request-map.md",
+  "audit_sha256": "08045dbb2004acce3a9775e7a334c2ec5dbe6ac4ce25321f063cabe4c56342fe",
+  "decisions": [
+    {
+      "id": "UC-763",
+      "decision": "qualified",
+      "sha256": "dcf3111c694b9c1d8e771b55b8b68b883eb751e2bbaef3b40a85a8c1de47075e",
+      "reason": "公開作者自述在多國檔案網站找到所需頁面、表單和申請資訊；未見具名紀錄、實際送件或取件。",
+      "source_type": "author_report",
+      "primary_source": "https://www.reddit.com/r/MuseAgent/comments/1yd41cv/comment/19tn2nmaviwv4/",
+      "source_line": 21
+    }
+  ]
+}

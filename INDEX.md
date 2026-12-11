@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 641 筆案例；頁首核對日期最新為 2026-12-10；本頁於 2026-12-10 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 642 筆案例；頁首核對日期最新為 2026-12-11；本頁於 2026-12-11 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（641）
+## 案例（642）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -794,6 +794,7 @@
 | UC-758 | Pella 跨工廠用 Maintenance Doctor 輔助設備維修 | AI Maintenance Doctor | [企業自報多廠部署與可用時間改善；未重現](cases/758-pella-maintenance-doctor.md) | 工作｜設備維修、製造、故障診斷 |
 | UC-759 | Bosch Jaipur 以代理建議泵組返修 | Bosch 代理協調系統 | [導入方自報首次修復改善，年節省為估計；未重現](cases/759-bosch-jaipur-pump-rework.md) | 工作｜設備維修、製造、多代理、返修 |
 | UC-760 | Kodiak 現場技師用代理查找與領訂零件 | IFS Loops／IFS Cloud | [供應商報告與早期估計；未重現](cases/760-kodiak-field-material-replenishment.md) | 工作｜設備維修、庫存管理、現場服務 |
+| UC-761 | 轉寄服務告警後，以舊通知、文件與環境配置確認測試或正式 | ChatGPT dots／Dotmail；已授權 Gmail、GitHub | [具名作者單次操作與遮蔽回覆；未重現](cases/761-dotmail-separate-test-and-production-alerts.md) | 工作｜告警、郵件、唯讀 |
 
 <a id="supplement-list"></a>
 

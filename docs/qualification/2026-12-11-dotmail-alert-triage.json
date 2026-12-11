@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-11-dotmail-alert-triage.md",
+  "audit_sha256": "493613fe6048ccc299e09b00bce35b82d8eb516795655b5a304a239aab94cb83",
+  "decisions": [
+    {
+      "id": "UC-761",
+      "decision": "qualified",
+      "sha256": "24ec2b8084f1c2489b77ccc7833c7bbb92ab0983c568d04f1d9f025318ab693b",
+      "reason": "具名作者報告實際轉寄告警、以三種證據區分測試與正式環境並回覆；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://www.gpters.org/news/post/%EC%B1%97gpt-%EB%8B%B7%EC%B8%A0%EA%B0%80-marketingdotmailcom%EC%9D%84-%EC%84%A0%EC%A0%90%ED%96%88%EC%96%B4%EC%9A%94-%EB%8B%B7%EB%A9%94%EC%9D%BCdotmail-%EC%82%AC%EC%9A%A9%EB%B2%95-mxh572mk",
+      "source_line": 21
+    }
+  ]
+}

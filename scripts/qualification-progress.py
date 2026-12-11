@@ -179,7 +179,9 @@ def decision_snapshot(root, audit, ids):
 
 def draft_batch(root, request):
     """Validate explicit reviewer decisions against a captured review snapshot."""
-    if not isinstance(request, dict) or request.keys() != {'audit', 'audit_sha256', 'decisions'}:
+    required = {'audit', 'audit_sha256', 'decisions'}
+    if (not isinstance(request, dict) or not required <= request.keys()
+            or request.keys() - required - {'historical_audit_sha256'}):
         raise ValueError('draft request needs audit, audit_sha256 and decisions')
     audit = request['audit']
     rows = request['decisions']
@@ -188,6 +190,9 @@ def draft_batch(root, request):
     digest = audit_hash(root, audit)
     if digest != request['audit_sha256']:
         raise ValueError('audit changed since the review snapshot')
+    if ('historical_audit_sha256' in request
+            and audit_hash(root, HISTORICAL_AUDIT) != request['historical_audit_sha256']):
+        raise ValueError('historical audit changed since the review packet')
     cases = case_paths(root)
     decisions = []
     for row in rows:
@@ -229,6 +234,9 @@ def draft_batch(root, request):
     for row in report['cases']:
         if row.get('batch') == 'draft batch' and row['status'] != row['decision']:
             raise ValueError(f"{row['id']}: case or audit changed during drafting")
+    if ('historical_audit_sha256' in request
+            and audit_hash(root, HISTORICAL_AUDIT) != request['historical_audit_sha256']):
+        raise ValueError('historical audit changed during drafting')
     return draft
 
 
@@ -321,6 +329,36 @@ def review_queue(root, records):
     }
 
 
+def review_packet(root, audit, ids):
+    """Gather review context without making or inferring a qualification decision."""
+    snapshot = decision_snapshot(root, audit, ids)
+    historical = read_public_file(root, root / HISTORICAL_AUDIT)
+    snapshot['historical_audit_sha256'] = hashlib.sha256(historical).hexdigest()
+    report = scan(root)
+    queue = review_queue(root, report['cases'])
+    rows = {row['id']: row for row in queue['cases']}
+    if read_public_file(root, root / HISTORICAL_AUDIT) != historical:
+        raise ValueError('historical audit changed while preparing review packet')
+    historical_lines = historical.decode('utf-8').splitlines()
+    packet = []
+    for item in snapshot['decisions']:
+        row = rows[item['id']]
+        content = read_public_file(root, root / row['path'])
+        if hashlib.sha256(content).hexdigest() != item['sha256']:
+            raise ValueError(f"{item['id']}: case changed while preparing review packet")
+        references = [dict(path=queue['historical_audit'], case_path=ref['path'],
+                           line=line, text=historical_lines[line - 1])
+                      for ref in row['historical_references'] for line in ref['lines']]
+        packet.append(dict(queue=row, markdown=content.decode('utf-8'), historical_references=references))
+    if audit_hash(root, audit) != snapshot['audit_sha256']:
+        raise ValueError('audit changed while preparing review packet')
+    if read_public_file(root, root / HISTORICAL_AUDIT) != historical:
+        raise ValueError('historical audit changed while preparing review packet')
+    return dict(scope='Offline review context only; historical references are not verdicts. '
+                      'Review original sources, results, limitations and duplicates manually.',
+                review_snapshot=snapshot, cases=packet)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
@@ -330,14 +368,18 @@ def main():
                       help='validate and print a ledger batch from explicit reviewer decisions')
     mode.add_argument('--review-snapshot', metavar='AUDIT',
                       help='capture the audit note and selected case versions for review')
+    mode.add_argument('--review-packet', metavar='AUDIT',
+                      help='collect selected case text, historical references and a review snapshot')
     parser.add_argument('--case', action='append', metavar='UC-ID',
-                        help='case to capture in --review-snapshot, repeat for each reviewed case')
+                        help='case to include in the review snapshot or packet, repeat for each case')
     args = parser.parse_args()
-    if bool(args.review_snapshot) != bool(args.case):
-        parser.error('--review-snapshot and at least one --case must be used together')
+    if bool(args.review_snapshot or args.review_packet) != bool(args.case):
+        parser.error('--review-snapshot or --review-packet and at least one --case must be used together')
     try:
         root = args.root.resolve()
-        if args.review_snapshot:
+        if args.review_packet:
+            report = review_packet(root, args.review_packet, args.case)
+        elif args.review_snapshot:
             report = decision_snapshot(root, args.review_snapshot, args.case)
         elif args.draft_batch:
             report = draft_batch(root, json.loads(args.draft_batch.read_text(encoding='utf-8')))

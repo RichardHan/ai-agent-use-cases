@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-11-pr-demo-selection.md",
+  "audit_sha256": "da24a167e3c54cb78bf1f13f28f6fb34d2c03bb819777624ab076e3685d1e4d5",
+  "decisions": [
+    {
+      "id": "UC-762",
+      "decision": "qualified",
+      "sha256": "7ce3b495b004c2bcb190e46c78d1ecbc1362a6e16a60de2a81ec4f7a23205502",
+      "reason": "具名作者自報以 PR 和 Notion 日誌選題，產出前後對照及字幕導覽各一支；成片及發現的異常未驗。",
+      "source_type": "author_report",
+      "primary_source": "https://teapawt.net/mustafaergisi/status/2130248163545985113",
+      "source_line": 21
+    }
+  ]
+}

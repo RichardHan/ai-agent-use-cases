@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-12-mobile-reminders.md",
+  "audit_sha256": "ad54c89ee6d0550cdbdd33ec91575fdb8ec8de9decc43303997b91c3afde8064",
+  "decisions": [
+    {
+      "id": "UC-764",
+      "decision": "qualified",
+      "sha256": "7d8442763dc7c32d136e92fc2562451bf6d3b32cc6c787c7a2ddb01a0c8cf9c8",
+      "reason": "公開作者自述白天可讀、夜間排程反覆未能讀取，最終停止此排程；未見系統記錄或獨立復現。",
+      "source_type": "author_report",
+      "primary_source": "https://note.com/proud_taro/n/n66ed37c2407e",
+      "source_line": 17
+    }
+  ]
+}

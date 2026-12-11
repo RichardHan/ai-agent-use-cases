@@ -367,3 +367,44 @@ test('draft refuses a saved review request after either reviewed file changes', 
   assert.match(caseChanged.stderr, /case changed since the review snapshot/);
   assert.equal(caseChanged.stdout, '');
 });
+
+test('review packet combines case text, historical references and version-bound draft input', t => {
+  const f = fixture(t);
+  f.writeCase(1);
+  f.writeCase(2, {url: 'https://example.com/two'});
+  f.batch('existing', [f.writeCase(3)]);
+  pinSnapshot(f.root, 3);
+  writeFileSync(join(f.root, 'sources/qualification-audit-2026-10-16.md'),
+    '# History\n- [One](../cases/001-case.md) was pending.\n');
+  const draftAudit = 'sources/draft.md';
+  writeFileSync(join(f.root, draftAudit), '[One](../cases/001-case.md)\n[Two](../cases/002-case.md)\n');
+  const result = run(f.root, '--review-packet', draftAudit, '--case', 'UC-001', '--case', 'UC-002');
+  assert.equal(result.status, 0, result.stderr);
+  const packet = JSON.parse(result.stdout);
+  assert.match(packet.cases[0].markdown, /example.com\/report/);
+  assert.equal(packet.cases[0].historical_references[0].line, 2);
+  assert.match(packet.cases[0].historical_references[0].text, /pending/);
+  assert.deepEqual(packet.cases[1].historical_references, []);
+  assert.equal(packet.cases[0].queue.ledger_status, 'untracked');
+  assert.match(packet.scope, /not verdicts/);
+  const request = packet.review_snapshot;
+  request.decisions.forEach(row => Object.assign(row, {decision: 'pending', reason: 'Reviewed'}));
+  writeFileSync(join(f.root, 'review.json'), JSON.stringify(request));
+  const draft = run(f.root, '--draft-batch', join(f.root, 'review.json'));
+  assert.equal(draft.status, 0, draft.stderr);
+  assert.deepEqual(JSON.parse(draft.stdout).decisions.map(row => row.decision), ['pending', 'pending']);
+  const historical = join(f.root, 'sources/qualification-audit-2026-10-16.md');
+  const original = readFileSync(historical, 'utf8');
+  writeFileSync(historical, original + 'Changed.\n');
+  const historicalChanged = run(f.root, '--draft-batch', join(f.root, 'review.json'));
+  assert.notEqual(historicalChanged.status, 0);
+  assert.match(historicalChanged.stderr, /historical audit changed since the review packet/);
+  writeFileSync(historical, original);
+  writeFileSync(join(f.root, 'cases/001-case.md'), '# UC-001 changed\n');
+  const changed = run(f.root, '--draft-batch', join(f.root, 'review.json'));
+  assert.notEqual(changed.status, 0);
+  assert.match(changed.stderr, /case changed since the review snapshot/);
+  const missing = run(f.root, '--review-packet', audit, '--case', 'UC-999');
+  assert.notEqual(missing.status, 0);
+  assert.equal(missing.stdout, '');
+});

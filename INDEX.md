@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 652 筆案例；頁首核對日期最新為 2026-12-13；本頁於 2026-12-13 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 653 筆案例；頁首核對日期最新為 2026-12-13；本頁於 2026-12-13 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（652）
+## 案例（653）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -805,6 +805,7 @@
 | UC-769 | 驗收正式文章頁的標題與段落 | Meta Muse／note | [作者報告一次故障；未重現](cases/769-muse-verify-rendered-article-after-publishing.md) | 創作｜文章、排版、人工確認 |
 | UC-770 | 用地方活動規則定民宿房價並讀回 Hostex | Meta Muse／Hostex | [營運者自述；未重現](cases/770-muse-hostex-event-rates-readback.md) | 工作｜定價、營運、驗收 |
 | UC-771 | Asana 結案後反查兩筆公開刊登 | ChatGPT dots／Asana | [使用者回報只完成一筆；未重現](cases/771-dots-asana-completion-public-listing-audit.md) | 工作｜工單、交付驗收、唯讀 |
+| UC-772 | 每週把一份短讀物送到自己的 Kindle | Grok Bot／Gmail／Send to Kindle | [作者自述收件；未重現](cases/772-grok-bot-weekly-personal-kindle-short-book.md) | 生活｜閱讀、郵件、回饋 |
 
 <a id="supplement-list"></a>
 
@@ -1447,3 +1448,7 @@
 ## 2026-12-13：住宿營運與公開刊登驗收
 
 [來源與逐案判定](sources/research-2026-12-13-external-operations.md)；新增 UC-770–771，均為公開作者自述，未獨立重現。
+
+## 2026-12-13：個人閱讀交付與代理交接
+
+[來源與逐案判定](sources/research-2026-12-13-rollout-handoff.md)；新增 UC-772、補 UC-067／589，均未獨立重現。

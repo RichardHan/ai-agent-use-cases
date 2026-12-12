@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-13-rollout-handoff.md",
+  "audit_sha256": "140444576ab55b82bf7719386981bdb0a7f329e3ecd53625bde48bd1c1c8b12c",
+  "decisions": [
+    {
+      "id": "UC-772",
+      "decision": "qualified",
+      "sha256": "ff2e88e6f887a65073882236f7eb43a2bbd562fcb4b1a0dbbd4e35bc3a55e50a",
+      "reason": "公開使用者描述每週在個人 Kindle 收到短書及用閱讀回饋更新後續內容；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://www.reddit.com/r/GrokBot/comments/1ygn6v9/i_love_reading_books_written_by_grokbot/",
+      "source_line": 16
+    }
+  ]
+}

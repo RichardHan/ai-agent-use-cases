@@ -1,0 +1,24 @@
+{
+  "audit": "sources/research-2026-12-13-external-operations.md",
+  "audit_sha256": "41fc9b5c6294fbc9bd96bf2dca681aab5e0fa750d5dc4a1c8d4fad87a41ce6bb",
+  "decisions": [
+    {
+      "id": "UC-770",
+      "decision": "qualified",
+      "sha256": "66592160feb88b13148f78c245b55bced8321f8af04e0868eb3dd5dcab7113f3",
+      "reason": "作者自述 Muse 按不同正本處理房價及空房，操作 Hostex 後讀回；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://note.com/tellviss/n/ne73090466e4f",
+      "source_line": 16
+    },
+    {
+      "id": "UC-771",
+      "decision": "qualified",
+      "sha256": "5b5ae0361857829a199d9637fcf64115b8fc280ccfbe055c2bbca368dd75325d",
+      "reason": "作者確認 Dot 比兩筆刊登並回報工單雖結案但只完成一筆；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://www.reddit.com/r/ChatGPT/comments/1yb9zg0/comment/19tj9gjnqijfl/",
+      "source_line": 16
+    }
+  ]
+}

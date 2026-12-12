@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 647 筆案例；頁首核對日期最新為 2026-12-12；本頁於 2026-12-12 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 649 筆案例；頁首核對日期最新為 2026-12-12；本頁於 2026-12-12 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（647）
+## 案例（649）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -800,6 +800,8 @@
 | UC-764 | 手機提醒事項：前景與夜間排程比對 | Meta Muse；iPhone 提醒事項 | [公開作者失敗自述](cases/764-muse-mobile-reminders-foreground-background-check.md) | 生活｜排程、資料新鮮度 |
 | UC-765 | 固定題組比較 AI 品牌點名與來源 | Meta Muse／Google AI 模式 | [作者報告與原始輸出指紋；未重現服務](cases/765-muse-google-brand-citation-audit.md) | 工作｜品牌、公開來源、對照測試 |
 | UC-766 | 外部檢查遠端工作機，由代理通知連續失敗 | Meta Muse／獨立檢查程式 | [作者公開自述；未重現](cases/766-muse-independent-host-check-mobile-alert.md) | 開發｜健康檢查、手機通知、人工復原 |
+| UC-767 | 分開驗收 Muse 車機啟動、手機聽寫與即時通話 | Meta Muse／CarPlay | [日文單組裝置實測自述；未重現](cases/767-muse-carplay-voice-capability-check.md) | 生活｜CarPlay、語音、功能驗收 |
+| UC-768 | 固定題組測多輪質疑後是否無據改錯 | Meta Muse／ChatGPT | [日文作者測試報告；未重現](cases/768-muse-chatgpt-fact-pressure-evaluation.md) | 工作｜模型評估、驗收、事實核對 |
 
 <a id="supplement-list"></a>
 
@@ -1430,3 +1432,7 @@
 ## 2026-12-12：獨立健康檢查與手機告警
 
 [來源與逐案判定](sources/research-2026-12-12-independent-host-check.md)；新增 UC-766，作者自述，未獨立重現。
+
+## 2026-12-12：車機語音能力與事實壓力驗收
+
+[來源與逐案判定](sources/research-2026-12-12-voice-and-evaluation.md)；新增 UC-767–768，補充 UC-730，均未獨立重現。

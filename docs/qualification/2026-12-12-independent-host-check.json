@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-12-independent-host-check.md",
+  "audit_sha256": "8bb98f1447fce09e66d207a55a6db0430ab3abe7d0b5d1f5d6866128efb3549e",
+  "decisions": [
+    {
+      "id": "UC-766",
+      "decision": "qualified",
+      "sha256": "54e3ef250245cef42ebd03c546ef09e250b8d03cbeaef95a2e8a7c114040094a",
+      "reason": "具名作者報告獨立程式監看、Muse 手機告警以及本人復原；無原始檢查記錄或獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://realsound.jp/tech/2026/11/post-2599173.html",
+      "source_line": 16
+    }
+  ]
+}

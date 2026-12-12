@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 649 筆案例；頁首核對日期最新為 2026-12-12；本頁於 2026-12-12 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 650 筆案例；頁首核對日期最新為 2026-12-12；本頁於 2026-12-12 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（649）
+## 案例（650）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -802,6 +802,7 @@
 | UC-766 | 外部檢查遠端工作機，由代理通知連續失敗 | Meta Muse／獨立檢查程式 | [作者公開自述；未重現](cases/766-muse-independent-host-check-mobile-alert.md) | 開發｜健康檢查、手機通知、人工復原 |
 | UC-767 | 分開驗收 Muse 車機啟動、手機聽寫與即時通話 | Meta Muse／CarPlay | [日文單組裝置實測自述；未重現](cases/767-muse-carplay-voice-capability-check.md) | 生活｜CarPlay、語音、功能驗收 |
 | UC-768 | 固定題組測多輪質疑後是否無據改錯 | Meta Muse／ChatGPT | [日文作者測試報告；未重現](cases/768-muse-chatgpt-fact-pressure-evaluation.md) | 工作｜模型評估、驗收、事實核對 |
+| UC-769 | 驗收正式文章頁的標題與段落 | Meta Muse／note | [作者報告一次故障；未重現](cases/769-muse-verify-rendered-article-after-publishing.md) | 創作｜文章、排版、人工確認 |
 
 <a id="supplement-list"></a>
 
@@ -1436,3 +1437,7 @@
 ## 2026-12-12：車機語音能力與事實壓力驗收
 
 [來源與逐案判定](sources/research-2026-12-12-voice-and-evaluation.md)；新增 UC-767–768，補充 UC-730，均未獨立重現。
+
+## 2026-12-12：正式文章排版驗收
+
+[來源與逐案判定](sources/research-2026-12-12-rendered-article-qa.md)；新增 UC-769、補 UC-351／533，未獨立重現。

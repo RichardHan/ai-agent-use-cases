@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-12-rendered-article-qa.md",
+  "audit_sha256": "0722a6df29d805a59168f8e51bc328b394af1887668c494cae32409c601565f0",
+  "decisions": [
+    {
+      "id": "UC-769",
+      "decision": "qualified",
+      "sha256": "056421746ca35b6f501824d358795c9e444b05f9014c727efe2fd38458b4d04a",
+      "reason": "作者自述公開頁發生標題／段落渲染故障並固定讀者頁驗收；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://note.com/hann451/n/na10265df3e52",
+      "source_line": 16
+    }
+  ]
+}

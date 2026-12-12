@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-12-brand-citation-audit.md",
+  "audit_sha256": "751bd5ad5c999e4c4e9cb7c7051192a6cc498fa00e0757e83597941efd1dce18",
+  "decisions": [
+    {
+      "id": "UC-765",
+      "decision": "qualified",
+      "sha256": "0fbc63f7fe0546e95cc6eec8bfeadcb2a9fff105eb9b941079ee07fc1628b74f",
+      "reason": "公開作者運行雙介面固定 50 題、交付可見來源比較及原始文件；本庫驗兩份答案指紋與題號，未重跑服務或重編碼。",
+      "source_type": "author_report",
+      "primary_source": "https://chaoweis.com/research/geo-marketing-test-muse/",
+      "source_line": 17
+    }
+  ]
+}

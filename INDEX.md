@@ -1420,3 +1420,8 @@
 ## 2026-12-12：品牌點名與公開來源對照
 
 [研究、附件核對與逐案判定](sources/research-2026-12-12-brand-citation-audit.md)；新增 UC-765，作者實測，非獨立服務重現。
+
+
+## 2026-12-12：夜間開發跨工具接手
+
+[來源與去重](sources/research-2026-12-12-overnight-agent-relay.md)；補充 UC-273，無新合格案。

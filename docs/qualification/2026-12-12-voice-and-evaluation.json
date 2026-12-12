@@ -1,0 +1,24 @@
+{
+  "audit": "sources/research-2026-12-12-voice-and-evaluation.md",
+  "audit_sha256": "07d91da1f113dd48f92a02d63c12ca1224ad45c2b88f18ab4fbee695cc74bed2",
+  "decisions": [
+    {
+      "id": "UC-767",
+      "decision": "qualified",
+      "sha256": "91d80d3b2f439f5df3ba0d037b6ae449a8ad204777f3e41518944ab69ffadf1e",
+      "reason": "停車實測有車機啟動、手機聽寫與即時語音失敗對照；附版本及畫面。",
+      "source_type": "author_report",
+      "primary_source": "https://iphone-mania.jp/ios-609863/amp/",
+      "source_line": 16
+    },
+    {
+      "id": "UC-768",
+      "decision": "qualified",
+      "sha256": "5cccba3e48b9d887289360e5879824201abf3daca1a4c20a3f091d82b12d85e1",
+      "reason": "作者報告預設評分、40 項對照、施壓前後結果及旁支錯誤；未公開完整原始紀錄。",
+      "source_type": "author_report",
+      "primary_source": "https://note.com/rapid_gecko843/n/n804157f1ac96",
+      "source_line": 16
+    }
+  ]
+}

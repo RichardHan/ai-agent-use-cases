@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 656 筆案例；頁首核對日期最新為 2026-12-13；本頁於 2026-12-13 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 658 筆案例；頁首核對日期最新為 2026-12-13；本頁於 2026-12-13 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（656）
+## 案例（658）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -809,6 +809,8 @@
 | UC-773 | 用 PR 留言分清預防建議與實際故障 | ChatGPT dots／GitHub PR | [具名作者問答自述；未重現](cases/773-dots-pr-comment-clarification-evidence.md) | 開發｜PR、跨代理、證據 |
 | UC-774 | 初稿與編輯交接分成兩檔 | ChatGPT dots／Markdown | [作者自述；未重現](cases/774-dots-editorial-handoff-with-draft-metrics.md) | 創作｜編輯交接、驗收 |
 | UC-775 | 用模擬預約分開驗對帳與客服 | Grok Bot | [作者示範；未重現](cases/775-grok-bot-sandbox-booking-state-audit.md) | 工作｜多代理、模擬驗收 |
+| UC-776 | 用固定清單逐份驗收官方資料是否核讀 | ChatGPT dots／Meta Muse／Gemini Tasks | [作者自述；未重現](cases/776-cross-agent-primary-source-coverage.md) | 工作｜公共研究、來源驗收 |
+| UC-777 | 定時寫入同一標記並獨立讀回 | ChatGPT dots／ChatGPT 定時任務／Google Docs | [作者自述；未重現](cases/777-scheduled-tool-marker-readback.md) | 工作｜定時任務、讀回 |
 
 <a id="supplement-list"></a>
 
@@ -1463,3 +1465,7 @@
 ## 2026-12-13：編輯交接與模擬營運驗收
 
 [來源與逐案判定](sources/research-2026-12-13-editorial-sandbox.md)；新增 UC-774–775，均為作者自述，未獨立重現。
+
+### 2026-12-13｜必讀來源覆蓋與定時寫入讀回
+
+新增 UC-776–777；均為作者實跑自述，未獨立重現。不將網站案例頁數當成合格累計。

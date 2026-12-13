@@ -1,0 +1,15 @@
+{
+  "audit": "sources/research-2026-12-13-pr-evidence.md",
+  "audit_sha256": "e717068b0afa1804e6c62ef423eb585007b106742485cf0ca9551750806ce736",
+  "decisions": [
+    {
+      "id": "UC-773",
+      "decision": "qualified",
+      "sha256": "7c0e0f875b00bacc55adf9966dabb985ea44ca2de17bca68c9e6efe31bda4ccb",
+      "reason": "具名作者公開四則跨代理 PR 問答，追問後證明建議屬預防而非實際事故；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://gihyo.jp/article/2026/12/start-dots",
+      "source_line": 14
+    }
+  ]
+}

@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 654 筆案例；頁首核對日期最新為 2026-12-13；本頁於 2026-12-13 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 656 筆案例；頁首核對日期最新為 2026-12-13；本頁於 2026-12-13 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（654）
+## 案例（656）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -807,6 +807,8 @@
 | UC-771 | Asana 結案後反查兩筆公開刊登 | ChatGPT dots／Asana | [使用者回報只完成一筆；未重現](cases/771-dots-asana-completion-public-listing-audit.md) | 工作｜工單、交付驗收、唯讀 |
 | UC-772 | 每週把一份短讀物送到自己的 Kindle | Grok Bot／Gmail／Send to Kindle | [作者自述收件；未重現](cases/772-grok-bot-weekly-personal-kindle-short-book.md) | 生活｜閱讀、郵件、回饋 |
 | UC-773 | 用 PR 留言分清預防建議與實際故障 | ChatGPT dots／GitHub PR | [具名作者問答自述；未重現](cases/773-dots-pr-comment-clarification-evidence.md) | 開發｜PR、跨代理、證據 |
+| UC-774 | 初稿與編輯交接分成兩檔 | ChatGPT dots／Markdown | [作者自述；未重現](cases/774-dots-editorial-handoff-with-draft-metrics.md) | 創作｜編輯交接、驗收 |
+| UC-775 | 用模擬預約分開驗對帳與客服 | Grok Bot | [作者示範；未重現](cases/775-grok-bot-sandbox-booking-state-audit.md) | 工作｜多代理、模擬驗收 |
 
 <a id="supplement-list"></a>
 
@@ -1457,3 +1459,7 @@
 ## 2026-12-13：PR 留言與回存證據
 
 [來源與逐案判定](sources/research-2026-12-13-pr-evidence.md)；新增 UC-773、補 UC-362／710，未獨立重現。
+
+## 2026-12-13：編輯交接與模擬營運驗收
+
+[來源與逐案判定](sources/research-2026-12-13-editorial-sandbox.md)；新增 UC-774–775，均為作者自述，未獨立重現。

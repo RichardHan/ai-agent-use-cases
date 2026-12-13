@@ -1,0 +1,24 @@
+{
+  "audit": "sources/research-2026-12-13-editorial-sandbox.md",
+  "audit_sha256": "4b97f338afbccc758c289fa36c60179bfb25c3b97742e0853f0b1c6b601f4670",
+  "decisions": [
+    {
+      "id": "UC-774",
+      "decision": "qualified",
+      "sha256": "0cf0214480b5536ca8567936dbd2ad81f1e78dda4c3b1bbbe8d6776c9023f7fd",
+      "reason": "作者提供兩個交付檔及版本數據，明確區分初稿、額外編輯及公開；未獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://note.com/nagorilog/n/nd334f77a8127",
+      "source_line": 14
+    },
+    {
+      "id": "UC-775",
+      "decision": "qualified",
+      "sha256": "1d05ab9cc8d570d95a5ca1805bede4079e7f3071431a4c160be02075e18cb1dc",
+      "reason": "作者用一筆合成預約對帳成功但客服未結案，驗收結果不同，無真實金流或獨立重現。",
+      "source_type": "author_report",
+      "primary_source": "https://www.reddit.com/r/GrokBot/comments/1ydin2b/i_asked_grok_bot_to_run_a_fictional_airport_car/",
+      "source_line": 14
+    }
+  ]
+}

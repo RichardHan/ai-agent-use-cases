@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 659 筆案例；頁首核對日期最新為 2026-12-14；本頁於 2026-12-14 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 662 筆案例；頁首核對日期最新為 2026-12-14；本頁於 2026-12-14 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（659）
+## 案例（662）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -812,6 +812,9 @@
 | UC-776 | 用固定清單逐份驗收官方資料是否核讀 | ChatGPT dots／Meta Muse／Gemini Tasks | [作者自述；未重現](cases/776-cross-agent-primary-source-coverage.md) | 工作｜公共研究、來源驗收 |
 | UC-777 | 定時寫入同一標記並獨立讀回 | ChatGPT dots／ChatGPT 定時任務／Google Docs | [作者自述；未重現](cases/777-scheduled-tool-marker-readback.md) | 工作｜定時任務、讀回 |
 | UC-778 | 逐一驗收 Gmail 多信箱的事件喚醒 | ChatGPT dots／Gmail | [作者自述；未重現](cases/778-dot-gmail-two-inboxes-trigger-isolation.md) | 工作｜事件觸發、驗收 |
+| UC-779 | 用已知 Threads 貼文驗收 Muse 的社群搜尋範圍 | Meta Muse／Threads | [作者自述；未重現](cases/779-muse-threads-coverage-boundary.md) | 創作｜社群研究、覆蓋率 |
+| UC-780 | 四個 Grok Bot 寫資料檔，收件者不再因每筆材料被喚醒 | Grok Bot／共用日檔 | [作者自述；未重現](cases/780-grok-bot-batch-briefing-materials.md) | 工作｜排程、用量、批次 |
+| UC-781 | 有用的 Dot 警示，能不能核對到底是哪個任務讀到？ | ChatGPT dots／Gmail | [作者自述；未重現](cases/781-dots-background-alert-attribution.md) | 工作｜背景研究、來源歸因 |
 
 <a id="supplement-list"></a>
 
@@ -1474,3 +1477,7 @@
 ### 2026-12-14｜新信事件與定向喚醒驗收
 
 新增 UC-778、補 UC-522；皆為公開作者自述，未獨立重現。補充不計新案例。
+
+### 2026-12-14 23:00（台灣）｜社群覆蓋、批次收件與警示來源
+
+新增 UC-779–781，補充 UC-777；均為公開作者實作或觀察自述、未獨立重現。補充不列為新案；站內頁數不是重驗後的合格累計。

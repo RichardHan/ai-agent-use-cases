@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 666 筆案例；頁首核對日期最新為 2026-12-15；本頁於 2026-12-15 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 668 筆案例；頁首核對日期最新為 2026-12-16；本頁於 2026-12-16 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -149,7 +149,7 @@
 
 <a id="case-list"></a>
 
-## 案例（666）
+## 案例（668）
 
 | 編號 | 工作 | 工具 | 證據與詳細內容 | 情境／標籤 |
 | --- | --- | --- | --- | --- |
@@ -819,6 +819,8 @@
 | UC-783 | 排程顯示成功，怎麼確定結果真的送到？ | Muse／Claude／ChatGPT Work／Grok | [作者自述；未重現](cases/783-agent-schedule-time-code-delivery-check.md) | 工作｜排程、通知驗收、跨工具比較 |
 | UC-784 | 回翻自己的 Threads 主文，不把回覆混進篇數 | Muse／threads-cli | [作者自述；未重現](cases/784-muse-threads-author-archive-pagination.md) | 創作｜Threads、分頁、內容回顧 |
 | UC-785 | 錄音進私人筆記前，用程式攔下工作與不確定內容 | Amazon Bee／Amazon Bedrock／Grok Bot／Obsidian | [作者自述附公開實作；未重現](cases/785-bee-transcript-policy-gate-obsidian.md) | 生活｜語音轉寫、隱私審查、資料分流、筆記整理 |
+| UC-786 | 把外部品牌評論整理成每日 Slack 日報 | Grok Bot／Slack | [官方客戶案例；未重現](cases/786-engine-grok-brand-review-slack.md) | 工作｜品牌監測、資料覆蓋、Slack |
+| UC-787 | 廣告資料每日入表，先驗資料再看儀表板 | Meta Muse／Google Sheets／Looker Studio | [作者自述；未重現](cases/787-muse-meta-ads-sheets-looker.md) | 工作｜廣告報表、資料對帳、排程 |
 
 <a id="supplement-list"></a>
 
@@ -1493,3 +1495,7 @@
 ### 2026-12-15 23:00（台灣）｜錄音筆記寫入前的內容分流
 
 新增 UC-785，補 UC-783；均為公開作者自述，未獨立重現。補充不另計新案，網站頁數不是全庫核實累計。
+
+### 2026-12-16 11:00（台灣）｜品牌評論與廣告報表的交付驗收
+
+新增 UC-786–787，補 UC-015。作者及官方客戶來源未獨立重現；補充不另計。

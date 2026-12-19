@@ -43,3 +43,7 @@
 - [dots控制](https://learn.chatgpt.com/docs/dots/controls)。
 - [OWASP：提示注入](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)。
 - [GitHub：不可變發布](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)。
+
+## 補充觀察：讀得到技能，不等於可以安裝（2026-12-19）
+
+一位 [Reddit 作者](https://www.reddit.com/r/OpenAI/comments/1ykhrh8/why_cant_a_chatgpt_dot_install_a_skill_i_give_it/) 自述，Dot 可讀到傳入的技能，但嘗試安裝時遇到唯讀限制；由本人在 ChatGPT Work 手動安裝後，同一個 Dot 才能使用。這不是 Dot 自行安裝的證據，也不能證明每個帳戶都同步。先分別核對讀取、安裝和實際可用三種狀態；如需安裝，另由本人在官方支援的介面決定。本庫未安裝或獨立重現。[官方 Skills 說明](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)。此為補充，不另計案例。

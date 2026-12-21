@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 675 筆案例；頁首核對日期最新為 2026-12-20；本頁於 2026-12-20 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 675 筆案例；頁首核對日期最新為 2026-12-21；本頁於 2026-12-21 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -643,7 +643,7 @@
 | UC-496 | 存成技能還不夠：幕僚長Bot唯讀用9項檢查所有私人技能（不適用時機、驗證、核准界線、重跑不重複等），出技能健康報告，改寫稿核准後才安全測試 | Grok Bot（技能、幕僚長Bot） | [英文作者X自行設計提示詞；未附執行結果、未實測](cases/496-grok-bot-skill-upgrade-audit-nine-points-health-report.md) | 工作｜技能、稽核、核准、多代理 |
 | UC-497 | 記帳App總放棄：iPhone背面點三下說一句「拉麵1000日圓」，Grok Bot自動分類記進自製記帳App，還依預算與口味推薦沒去過的午餐店 | Grok Bot／iOS捷徑（背面輕點） | [B日文作者X自述＋附加媒體未看；App與設定未公開、未重現](cases/497-grok-bot-iphone-back-tap-voice-expense-log-lunch-suggestions.md) | 省錢｜記帳、手機捷徑、語音、個人工具 |
 | UC-498 | 球隊隊表賽前兩天才開印：Muse排程登入聯盟網站抓PDF，對照TeamSnap漏登，再寄超市週刊並標優惠；可巡鄰近新餐廳 | Meta Muse／聯盟網站／TeamSnap／郵件 | [B英文Reddit作者自述四項設定；無截圖與樣本、未重現](cases/498-muse-soccer-team-sheet-teamsnap-grocery-circular.md) | 生活｜排程、家庭、瀏覽器自動化、每日 |
-| UC-499 | ChatGPT與Muse共用Notion任務板：沙盒外整案（VM／Facebook／Home Assistant＋Tailscale）交Muse長期擁有，一天對帳數次 | ChatGPT／Meta Muse／Notion／Home Assistant／Tailscale | [B英文Reddit作者自述；無看板截圖、未重現](cases/499-muse-chatgpt-notion-task-board-subagent.md) | 工作｜多代理、Notion、排程、每日 |
+| UC-499 | ChatGPT與Muse共用Notion任務板：沙盒外整案（VM／Facebook／Home Assistant＋Tailscale）交Muse長期擁有，一天對帳數次 | ChatGPT／Meta Muse／Notion／Home Assistant／Tailscale | [B英文作者自述＋日文作者人工核准的回寫／回讀；未獨立重現](cases/499-muse-chatgpt-notion-task-board-subagent.md) | 工作｜多代理、Notion、排程、每日 |
 | UC-500 | 新開Grok Bot貼上長文工程書：先兩輪約8題採訪再一次交標題、≥2000字正文、4圖、封面與5條導流帖，只存草稿不代發 | Grok Bot（記憶、生圖、X草稿） | [B簡中作者X改寫用法＋原作開源宣告；樣本未公開、未重現](cases/500-grok-bot-x-longform-interview-article-pack.md) | 創作｜寫作、技能、社群、每日 |
 | UC-501 | 一句話讓Grok Bot依LimaCharlie文件自裝主機EDR、Chrome擴充與告警webhook，可選郵件防釣魚，告警送Security Manager | Grok Bot／LimaCharlie | [官方文件＋HN作者自述裝過；本庫未安裝](cases/501-limacharlie-edr-secure-grok-bot-computer.md) | 開發｜資安、監看、排程、每日 |
 | UC-502 | Muse或其他系統用webhook觸發Grok Bot Routine，再用固定郵件標頭或資料庫非同步取回結果 | Grok Bot（webhook Routine）／Meta Muse／郵件或資料庫 | [B英文Substack教學自述＋11-09併入繁中作者Grok Bot統籌／Muse發布的郵件交接三狀態；發布端未驗證、未重現](cases/502-muse-webhook-trigger-grok-bot-email-result-handshake.md) | 開發｜多代理、事件觸發、郵件、每日 |

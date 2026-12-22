@@ -16,7 +16,7 @@
 - [查看歷次研究批次紀錄](#research-log)
 - [回到案例探索首頁](index.html)
 
-本頁列出 675 筆案例；頁首核對日期最新為 2026-12-21；本頁於 2026-12-21 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
+本頁列出 675 筆案例；頁首核對日期最新為 2026-12-22；本頁於 2026-12-22 校對。核對日期是各案例讀取來源的日期，不是發布日期，也不代表已獨立重現。
 
 所有內容均為公開來源研究，本庫尚未親自重現任何案例。官方自報、作者觀察與自行設計提示詞分開標示。
 
@@ -810,7 +810,7 @@
 | UC-774 | 初稿與編輯交接分成兩檔 | ChatGPT dots／Markdown | [作者自述；未重現](cases/774-dots-editorial-handoff-with-draft-metrics.md) | 創作｜編輯交接、驗收 |
 | UC-775 | 用模擬預約分開驗對帳與客服 | Grok Bot | [作者示範；未重現](cases/775-grok-bot-sandbox-booking-state-audit.md) | 工作｜多代理、模擬驗收 |
 | UC-776 | 用固定清單逐份驗收官方資料是否核讀 | ChatGPT dots／Meta Muse／Gemini Tasks | [作者自述；未重現](cases/776-cross-agent-primary-source-coverage.md) | 工作｜公共研究、來源驗收 |
-| UC-777 | 定時寫入同一標記並獨立讀回 | ChatGPT dots／ChatGPT 定時任務／Google Docs | [作者自述；未重現](cases/777-scheduled-tool-marker-readback.md) | 工作｜定時任務、讀回 |
+| UC-777 | 定時寫入同一標記並獨立讀回；另辨同一對話交付與上游工具有無執行 | ChatGPT dots／ChatGPT 定時任務／Google Docs | [作者自述；未重現](cases/777-scheduled-tool-marker-readback.md) | 工作｜定時任務、讀回 |
 | UC-778 | 逐一驗收 Gmail 多信箱的事件喚醒 | ChatGPT dots／Gmail | [作者自述；未重現](cases/778-dot-gmail-two-inboxes-trigger-isolation.md) | 工作｜事件觸發、驗收 |
 | UC-779 | 用已知 Threads 貼文驗收 Muse 的社群搜尋範圍 | Meta Muse／Threads | [作者自述；未重現](cases/779-muse-threads-coverage-boundary.md) | 創作｜社群研究、覆蓋率 |
 | UC-780 | 四個 Grok Bot 寫資料檔，收件者不再因每筆材料被喚醒 | Grok Bot／共用日檔 | [作者自述；未重現](cases/780-grok-bot-batch-briefing-materials.md) | 工作｜排程、用量、批次 |
